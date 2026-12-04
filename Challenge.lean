@@ -261,9 +261,12 @@ noncomputable def sphereEmb (m : ℕ) (r : ℝ) [Fact (0 < r)] (p : RoundSphere 
 noncomputable def spherePrj (m : ℕ) (r : ℝ) [Fact (0 < r)] (p : RoundSphere m r) : EuclideanSpace ℝ
     (Fin (m + 1)) →L[ℝ] TangentSpace (𝓡 m) p := @ite _ (p.val.ofLp 0 = r) (Classical.propDecidable
     _) ((stereoProjD m r (stereoS m r p)).comp (poleFlipCLM m)) (stereoProjD m r (stereoN m r p))
-noncomputable def eucInnerCLM (k : ℕ) : EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin k)
-    →L[ℝ] ℝ := LinearMap.toContinuousLinearMap { toFun := fun v => innerSL ℝ v, map_add' := fun u v
-    => map_add (innerSL ℝ) u v, map_smul' := fun c v => map_smul (innerSL ℝ) c v }
+noncomputable def eucInnerCLM (k : ℕ) :
+    EuclideanSpace ℝ (Fin k) →L[ℝ] EuclideanSpace ℝ (Fin k) →L[ℝ] ℝ :=
+  LinearMap.toContinuousLinearMap
+    { toFun := fun v => innerSL ℝ v
+      map_add' := fun u v => map_add (innerSL ℝ) u v
+      map_smul' := fun c v => map_smul (innerSL ℝ) c v }
 noncomputable def sphereInnerCLM (m : ℕ) (r : ℝ) [Fact (0 < r)] (p : RoundSphere m r) :
     TangentSpace (𝓡 m) p →L[ℝ] TangentSpace (𝓡 m) p →L[ℝ] ℝ :=
   let L : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin (m + 1)) := sphereEmb m r p
