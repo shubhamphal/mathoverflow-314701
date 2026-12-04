@@ -3883,8 +3883,8 @@ private lemma rp_lD {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (rp
   have hf {V : (q : M) → rp_T n q} (hV : rp_SF n V) (u : rp_T n p) :
       fderiv ℝ ((fun q => (rp_tr n p ⟨q, V q⟩).2) ∘ e.symm) (e p) u =
         rp_D n n (fun q => (rp_tr n p ⟨q, V q⟩).2) p u := by
-    have hmf := rp_mfc (g := fun q => (rp_tr n p ⟨q, V q⟩).2)
-      ((e.left_inv hp).symm ▸ (contMDiffAt_section p).mp (hV p))
+    have hmf := rp_mfc (c := n) (g := fun q => (rp_tr n p ⟨q, V q⟩).2)
+      (by rw [e.left_inv hp]; exact (contMDiffAt_section p).mp (hV p))
       (rp_yS (chart_mem_atlas _ p) (e.map_source hp)) u
     rw [mfderiv_eq_fderiv] at hmf
     have hi := (chart_symm_triv_and_mlieBracket p).1 p hp u; rw [rp_tr0] at hi
