@@ -1697,12 +1697,12 @@ private lemma chart_symm_triv_and_mlieBracket {n : ℕ} {M : Type*}
       (mfderiv (𝓡 n) (𝓡 n) e.symm (e q)).comp (mfderiv (𝓡 n) (𝓡 n) e q) = .id ℝ _ := by
     rw [← mfderiv_comp q (hs_md (e.map_source hq)) (he_md hq),
       (show e.symm ∘ e =ᶠ[𝓝 q] id from eventuallyEq_of_mem (e.open_source.mem_nhds hq)
-        fun _ => e.left_inv).mfderiv_eq, mfderiv_id]
+        fun _ => e.left_inv).mfderiv_eq, mfderiv_id]; ext v; rfl
   have hcs {u} (hu : u ∈ e.target) :
       (mfderiv (𝓡 n) (𝓡 n) e (e.symm u)).comp (mfderiv (𝓡 n) (𝓡 n) e.symm u) = .id ℝ _ := by
     rw [← mfderiv_comp _ (he_md (e.map_target hu)) (hs_md hu),
       (show e ∘ e.symm =ᶠ[𝓝 u] id from eventuallyEq_of_mem (e.open_target.mem_nhds hu)
-        fun _ => e.right_inv).mfderiv_eq, mfderiv_id]
+        fun _ => e.right_inv).mfderiv_eq, mfderiv_id]; ext v; rfl
   refine ⟨fun q hq v => htr q hq v ▸ congrArg (· v) (hsc q hq), fun q hq w =>
     (htr q hq _).trans ((congrArg (fun z => mfderiv (𝓡 n) (𝓡 n) e z _) (e.left_inv hq).symm).trans
       (congrArg (· w) (hcs (e.map_source hq)))), fun X Y => ?_⟩
@@ -1761,7 +1761,7 @@ private lemma mfderiv_ambient_smooth_and_comm {n N : ℕ} {M : Type*}
     have ht := (chart_symm_triv_and_mlieBracket p).1 q' (hq'.symm ▸ hq) (V q')
     rw [e.right_inv (e.map_source hq)] at ht
     refine (congrArg (fun z => (mfderiv (𝓡 n) (𝓡 N) H z (V z) : EN)) hq').symm.trans ?_
-    rw [← mfderiv_eq_fderiv, congrArg (fun z => (tr ⟨z, V z⟩).2) hq'.symm]
+    rw [mfderiv_eq_fderiv] at hc; rw [congrArg (fun z => (tr ⟨z, V z⟩).2) hq'.symm]
     exact (hc.trans (congrArg (mfderiv (𝓡 n) (𝓡 N) H q') ht)).symm
   have hsm {V} (hV : IsSmoothVectorField n V) :
       ContMDiff (𝓡 n) (𝓡 N) ∞ (fun q => mfderiv (𝓡 n) (𝓡 N) F q (V q)) := fun p => by
@@ -3883,7 +3883,7 @@ private lemma rp_lD {n : ℕ} {M : Type*} [TopologicalSpace M] [ChartedSpace (rp
   have hf {V : (q : M) → rp_T n q} (hV : rp_SF n V) (u : rp_T n p) :
       fderiv ℝ ((fun q => (rp_tr n p ⟨q, V q⟩).2) ∘ e.symm) (e p) u =
         rp_D n n (fun q => (rp_tr n p ⟨q, V q⟩).2) p u := by
-    rw [← mfderiv_eq_fderiv]
+    refine (congrArg (· u) (mfderiv_eq_fderiv (𝕜 := ℝ))).symm.trans ?_
     refine (rp_mfc (g := fun q => (rp_tr n p ⟨q, V q⟩).2)
       ((e.left_inv hp).symm ▸ (contMDiffAt_section p).mp (hV p))
       (rp_yS (chart_mem_atlas _ p) (e.map_source hp)) u).trans ?_
