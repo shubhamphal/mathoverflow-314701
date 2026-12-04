@@ -1,0 +1,710 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage[expansion=false]{microtype}
+\usepackage[width=6.1in,height=8.6in,centering]{geometry}
+\usepackage[hidelinks]{hyperref}
+
+\raggedbottom
+\numberwithin{equation}{section}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}[section]
+
+\newcommand{\leandecl}[1]{\texttt{#1}}
+
+\title[Scalar Curvature, Ricci Curvature, Diameter, and Volume]{Scalar Curvature, Nonnegative Ricci Curvature, Diameter, and Volume Beyond the Unit Sphere}
+
+\author{Shubham Milind Phal}
+\author{Gemini (Google DeepMind)}
+
+\subjclass[2020]{Primary 53C20, 53C21; Secondary 52C17, 51F99}
+\keywords{Scalar curvature, nonnegative Ricci curvature, diameter, Riemannian volume comparison, lattice covering density, permutohedral lattice, products of round spheres, almost-Einstein pinching, Bray's conjecture}
+
+\begin{document}
+
+\begin{abstract}
+Let $n \ge 3$ and denote by $\mathbb{S}^n$ the unit round $n$-sphere, which has diameter $\pi$, constant Ricci curvature $(n - 1) g_{\mathbb{S}^n}$, constant scalar curvature $n(n - 1)$, and volume $\mathrm{Vol}(\mathbb{S}^n) = 2 \pi^{(n + 1)/2} / \Gamma((n + 1)/2)$. While Bishop-Gromov comparison bounds $\mathrm{Vol}(M) \le \omega_n \pi^n$ whenever $(M, g)$ is a closed Riemannian $n$-manifold with $\mathrm{Ric}_g \ge 0$ and $\mathrm{diam}(M) \le \pi$, we resolve in the affirmative a 2018 problem on whether $(M, g)$ can simultaneously satisfy $\mathrm{diam}(M) \le \pi$, $\mathrm{Ric}_g \ge 0$, $\mathrm{scal}_g \ge n(n - 1)$, and $\mathrm{Vol}(M) > \mathrm{Vol}(\mathbb{S}^n)$, and we determine the sharp geometric structure of the resulting volume-comparison landscape. First, for every $n \ge 3$ and every full-rank lattice $\Lambda = B(\mathbb{Z}^{n - 2}) \subset \mathbb{R}^{n - 2}$ of covering density $\Theta(\Lambda)$, optimizing the Riemannian product $\mathbb{S}^2(r_n) \times (\mathbb{R}^{n - 2} / s \Lambda)$ at $r_n = \sqrt{2 / (n(n - 1))}$ and diameter $\pi$ yields a closed smooth Riemannian $n$-manifold with $\mathrm{sec}_g \ge 0$, $\mathrm{Ric}_g \ge 0$, $\mathrm{scal}_g = n(n - 1)$, and exact volume inversely proportional to $\Theta(\Lambda)$: already for $n = 3$ this gives $\mathrm{Vol}(\mathbb{S}^2(1/\sqrt{3}) \times \mathbb{S}^1(\sqrt{2/3})) = \frac{8\sqrt{6}}{9} \pi^2 > 2 \pi^2 = \mathrm{Vol}(\mathbb{S}^3)$, for orthogonal lattices $\mathbb{Z}^{n - 2}$ it exceeds $\mathrm{Vol}(\mathbb{S}^n)$ for every $n \ge 3$ with sharp exponential rate $(\mathrm{Vol} / \mathrm{Vol}(\mathbb{S}^n))^{1/n} \to \sqrt{2\pi / e}$, and for the permutohedral dual root lattice $A_{n - 2}^*$ it strictly amplifies the volume for every $n \ge 4$ to the exact exponential rate $\sqrt{6\pi / e}$, while a uniform contraction gives strict inequalities $\mathrm{diam}(M) < \pi$, $\mathrm{scal}_g > n(n - 1)$, and $\mathrm{Vol}(M) > \mathrm{Vol}(\mathbb{S}^n)$ for every $n \ge 3$. Second, we settle and refute the accompanying conjecture that Riemannian products of round spheres cannot exceed $\mathrm{Vol}(\mathbb{S}^n)$: such products satisfy $\mathrm{Vol} \le \mathrm{Vol}(\mathbb{S}^n)$ for $n \in \{2, 3, 4\}$ with unique nontrivial equality $\mathbb{S}^2(r_1) \times \mathbb{S}^2(r_2)$ at $\{r_1^2, r_2^2\} = \{(3 \pm \sqrt{3})/6\}$, whereas for every pair $(p, q) \ne (2, 2)$ with $2 \le p \le q$ there exists a closed simply connected two-sphere product of dimension $n = p + q$ with $\mathrm{diam} < \pi$, $\mathrm{sec} \ge 0$, $\mathrm{Ric} > 0$, $\mathrm{scal} > n(n - 1)$, and $\mathrm{Vol} > \mathrm{Vol}(\mathbb{S}^n)$ (with uniform two-factor ceiling $3/2$ and exact $(2, q \to \infty)$ limit $2(2 + \sqrt{2}) e^{-(1 + 1/\sqrt{2})}$), and across arbitrarily many sphere factors the maximal exponential growth rate is exactly $2 / \sqrt{e}$. Third, balanced simply connected two-sphere products $\mathbb{S}^{\lfloor n/2 \rfloor}(r_1) \times \mathbb{S}^{\lceil n/2 \rceil}(r_2)$ ($n \ge 5$) satisfy two-sided almost-Einstein Ricci pinching $(1 - (n - 1)^{-1/2} - (n - 1)^{-1})(n - 1) g < \mathrm{Ric} < (1 + 2(n - 1)^{-1/2})(n - 1) g$ together with $\mathrm{diam} < \pi$, $\mathrm{scal} > n(n - 1)$, and $\mathrm{Vol} / \mathrm{Vol}(\mathbb{S}^n) \to \sqrt{2} e^{-1/4} > 1$, proving that the Ricci threshold $\varepsilon_n \in (0, 1)$ in Bray's scalar-Ricci volume comparison theorem must satisfy $\varepsilon_n > 1 - (n - 1)^{-1/2} - (n - 1)^{-1} \to 1$. Fourth, we determine the exact arbitrary-diameter scaling $d^{n - 2}$ and unique single-$\mathbb{S}^2$ optimality among sphere-lattice-torus products, as well as sharp sub-spherical diameter thresholds $\sqrt{43/48}\,\pi$ ($n = 3$), $\sqrt{e / (6\pi)}\,\pi$ ($\mathrm{Ric} \ge 0$), and $\frac{\sqrt{e}}{2}\,\pi$ ($\mathrm{Ric} > 0$, $\pi_1 = 0$, across sphere products). All results are formalized from first principles and mechanically verified in Lean 4 with Mathlib.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and Main Results}
+
+\subsection{Background and problem statement}
+
+Classical comparison theorems in Riemannian geometry reveal a sharp divide between Ricci curvature and scalar curvature in the control of global volume and diameter \cite{Lee18,Pet16}. By Bonnet-Myers \cite{Mye41} and Bishop comparison \cite{Pet16}, every complete smooth Riemannian $n$-manifold $(M, g)$ ($n \ge 2$) with $\mathrm{Ric}_g \ge (n - 1) g$ is compact with $\mathrm{diam}(M) \le \pi$ and total Riemannian volume
+\[
+\mathrm{Vol}(M, g) \le \sigma_n := \mathrm{Vol}(\mathbb{S}^n) = \frac{2 \pi^{(n + 1)/2}}{\Gamma\left(\frac{n + 1}{2}\right)},
+\]
+with equality attained by the unit round $n$-sphere $\mathbb{S}^n$, whose constant sectional, Ricci, and scalar curvatures are $1$, $n - 1$, and $n(n - 1)$, respectively. By contrast, a lower bound on scalar curvature $\mathrm{scal}_g \ge n(n - 1)$ controls only the infinitesimal volume deficit of geodesic balls of radius $\rho \to 0$ and imposes neither a diameter bound nor, even together with $\mathrm{diam}(M) \le \pi$, any finite upper bound on $\mathrm{Vol}(M, g)$ when Ricci curvature is permitted to become arbitrarily negative (for instance via connected sums of small round spheres along thin necks of positive scalar curvature, or products of a small round $2$-sphere with negatively curved factors; compare \cite{Bre12,Gro23}). Even on macroscopic balls under $\mathrm{scal}_g \ge 2$ in dimension $3$, volume growth control requires topological or Ricci hypotheses \cite{CLS23,MW23}.
+
+When one restores the nonnegative Ricci hypothesis $\mathrm{Ric}_g \ge 0$ alongside a diameter bound $\mathrm{diam}(M) \le d$, Bishop-Gromov comparison \cite{Pet16} yields a finite universal ceiling
+\[
+\mathrm{Vol}(M, g) \le \omega_n d^n, \qquad \omega_n := \mathrm{Vol}(\mathbb{B}^n) = \frac{\pi^{n/2}}{\Gamma\left(\frac{n}{2} + 1\right)}.
+\]
+At $d = \pi$, Stirling's formula gives $\omega_n / \sigma_n \sim (2\pi n)^{-1/2}$, so
+\[
+\left(\frac{\omega_n \pi^n}{\sigma_n}\right)^{1/n} \longrightarrow \pi \approx 3.14159 \qquad (n \to \infty),
+\]
+exponentially larger than the unit sphere volume $\sigma_n$. On the other hand, in his 1997 dissertation (see also \cite{Bra01}), Bray proved in dimension $n = 3$ and conjectured in all dimensions $n \ge 3$ that there exists a constant $\varepsilon_n \in (0, 1)$ such that every closed Riemannian $n$-manifold with $\mathrm{scal}_g \ge n(n - 1)$ and $\mathrm{Ric}_g \ge \varepsilon_n (n - 1) g$ satisfies $\mathrm{Vol}(M, g) \le \sigma_n$. Partial higher-dimensional cases for nearly round or axisymmetric metrics were obtained by Yuan \cite{Yua16} and Zhang \cite{Zha23}, refined upper bounds in the super-Einstein regime $\mathrm{Ric}_g \ge (n - 1) g$ with $\mathrm{scal}_g \ge n(n - 1)(1 + \delta)$ were recently proved by Kwong \cite{Kwo26}, and Bray's conjecture itself was recently established in all dimensions $n \ge 3$ by Jiang, Li, and Wang \cite{JLW26} (with equality rigidity treated by Fan and Yu \cite{FY26}), yielding the existence of some $\varepsilon_n \in (0, 1)$ without quantitative asymptotic lower bounds on $\varepsilon_n$ as $n \to \infty$.
+
+Motivated by the regime $\varepsilon = 0$ (nonnegative Ricci curvature) combined with the spherical diameter bound $\mathrm{diam}(M) \le \pi$, Gabe K posed in November 2018 \cite{GK18} the following two-part problem:
+
+\begin{enumerate}
+\item \textbf{Primary existence problem (diameter $\pi$).} Determine whether there exists a closed smooth Riemannian $n$-manifold $(M, g)$ ($n \ge 3$) satisfying $\mathrm{diam}(M) \le \pi$, $\mathrm{scal}_g \ge n(n - 1)$, $\mathrm{Ric}_g \ge 0$, and $\mathrm{Vol}(M, g) > \mathrm{Vol}(\mathbb{S}^n)$. In \cite{GK18}, Gabe K reported being unable to construct such examples from Riemannian products of spheres and tori and specifically conjectured, on the basis of Stirling's approximation, that no such examples exist among metric products of round spheres.
+\item \textbf{Arbitrary-diameter extremal problem.} For general diameter $d > 0$, determine the asymptotic behavior of the supremal volume $V_{\max}(n, d)$ of closed Riemannian $n$-manifolds with $\mathrm{diam}(M) \le d$, $\mathrm{scal}_g \ge n(n - 1)$, and $\mathrm{Ric}_g \ge 0$. In \cite{GK18}, Gabe K noted that for sufficiently large $d$ a product of a round $2$-sphere of scalar curvature $n(n - 1)$ with a flat $(n - 2)$-torus provides a natural candidate growing with $d$.
+
+\end{enumerate}
+In low dimensions $n \in \{1, 2\}$, no exceedance is possible: for $n = 1$ a closed circle of diameter at most $d$ has length at most $2 d$ (and at most $2 \pi = \sigma_1$ when $d \le \pi$), while for $n = 2$ the condition $\mathrm{scal}_g = 2 K_g \ge 2$ gives Gaussian curvature $K_g \ge 1$, so Jacobi-field Sturm comparison gives $r \le \pi$, $j(t) \le \sin t$, and area at most $2 \pi \int_0^r j(t)\,dt \le 4 \pi = \sigma_2$ even without prescribing a diameter cap (Proposition 2.2).
+
+In this paper we give a complete, unconditional affirmative resolution of the primary problem of \cite{GK18} for \textbf{every} dimension $n \ge 3$---with strict inequalities $\mathrm{diam}(M) < \pi$, $\mathrm{scal}_g > n(n - 1)$, and $\mathrm{Vol}(M, g) > \sigma_n$, and simultaneously nonnegative sectional curvature $\mathrm{sec}_g \ge 0$---and we push the analysis across five coupled geometric directions:
+
+\begin{enumerate}
+\item an exact \textbf{lattice covering-density law} linking the volume of $\mathbb{S}^2(r_n) \times (\mathbb{R}^{n - 2} / s \Lambda)$ directly to $\Theta(\Lambda)^{-1}$, yielding both the sharp orthogonal-torus exponential rate $\sqrt{2\pi / e} \approx 1.52035$ and a strict high-dimensional amplification via the \textbf{permutohedral dual root lattice} $A_{n - 2}^*$ \cite{CS82,CS99} to the exact exponential rate $\sqrt{6\pi / e} \approx 2.63332$ (reaching $83.82\%$ of the unconstrained Bishop-Gromov exponential base $\pi$);
+\item a \textbf{complete refutation and sharp classification} of the round-sphere-product conjecture of \cite{GK18}, furnishing \textbf{simply connected} closed manifolds of \textbf{strictly positive Ricci curvature} $\mathrm{Ric}_g > 0$ (and $\mathrm{sec}_g \ge 0$, $\mathrm{diam}(M) < \pi$, $\mathrm{scal}_g > n(n - 1)$, $\mathrm{Vol}(M) > \sigma_n$) for \textbf{every} dimension $n \ge 5$, capturing the unique $n = 4$ boundary rigidity on $\mathbb{S}^2(r_1) \times \mathbb{S}^2(r_2)$ (cf. the unconstrained-diameter family in \cite{Yua16}), establishing the exact $(2, q \to \infty)$ two-sphere limit $2(2 + \sqrt{2}) e^{-(1 + 1/\sqrt{2})} \approx 1.23861$, and determining the exact multi-sphere exponential base $2 / \sqrt{e} \approx 1.21306$ (both lower and universal upper bounds);
+\item a \textbf{sharp quantitative high-dimensional obstruction} for Bray's conjecture \cite{Bra01,JLW26,Zha23}: balanced two-sphere products $\mathbb{S}^{\lfloor n/2 \rfloor}(r_1) \times \mathbb{S}^{\lceil n/2 \rceil}(r_2)$ achieve two-sided almost-Einstein Ricci pinching $(1 - o(1))(n - 1) g \le \mathrm{Ric}_g \le (1 + o(1))(n - 1) g$ together with $\mathrm{diam}(M) < \pi$, $\mathrm{scal}_g > n(n - 1)$, $\mathrm{sec}_g \ge 0$, $\pi_1(M) = 0$, and $\mathrm{Vol}(M) / \sigma_n \to \sqrt{2} e^{-1/4} \approx 1.10139 > 1$, proving $\varepsilon_n > 1 - (n - 1)^{-1/2} - (n - 1)^{-1}$ for every $n \ge 5$;
+\item an \textbf{arbitrary-diameter extremal theorem} validating and sharpening the large-$d$ heuristic of \cite{GK18} across the entire admissible range $d > d_{\min}(n) := \pi \sqrt{2 / (n(n - 1))}$, together with sharp uniqueness of the single-$\mathbb{S}^2$ factor and unique leading-constant maximization among all sphere-lattice-torus products for every $d \ge \pi / \sqrt{n - 1}$ (including $d = \pi$ and all large $d$);
+\item \textbf{strict sub-spherical diameter thresholds} $d = \alpha \pi < \pi$ at which $\mathrm{Vol}(M, g) > \sigma_n$ persists under $\mathrm{scal}_g \ge n(n - 1)$: $\alpha > \sqrt{43/48} \approx 0.94648$ in dimension $n = 3$, $\alpha > \sqrt{e / (6\pi)} \approx 0.37975$ asymptotically under $\mathrm{Ric}_g \ge 0$, and the exact sharp threshold $\alpha_{\mathrm{crit}} = \sqrt{e} / 2 \approx 0.82436$ asymptotically across all simply connected products of round spheres ($\mathrm{Ric}_g > 0$).
+
+\end{enumerate}
+\subsection{Conventions and statements of main theorems}
+
+Throughout, a \emph{closed Riemannian $n$-manifold} is a compact, connected, boundaryless $C^\infty$ smooth manifold $M$ of dimension $n$ endowed with a $C^\infty$ Riemannian metric $g$, its induced Riemannian distance (whose diameter is $\mathrm{diam}(M) = \sup_{x, y \in M} d_g(x, y)$), its unique Levi-Civita connection $\nabla$, and its canonical Borel Riemannian volume measure $\mu_g$ determined in every smooth chart $(U, \varphi)$ by $d((\varphi_* \mu_g)|_{\varphi(U)}) = \sqrt{\det(g_{ij} \circ \varphi^{-1})}\,dx$. We adopt Lee's curvature sign convention \cite{Lee18}
+\[
+R(X, Y) Z = \nabla_X \nabla_Y Z - \nabla_Y \nabla_X Z - \nabla_{[X, Y]} Z,
+\]
+so that the unnormalized sectional numerator of $\mathrm{span}\{X, Y\}$ is $\langle R(X, Y) Y, X \rangle_g$, the Ricci quadratic form in a smooth local orthonormal frame $(e_1, \dots, e_n)$ is given by $\mathrm{Ric}_g(X, X) = \sum_{i = 1}^n \langle R(e_i, X) X, e_i \rangle_g$, and the scalar curvature is $\mathrm{scal}_g = \sum_{j = 1}^n \sum_{i = 1}^n \langle R(e_i, e_j) e_j, e_i \rangle_g$. Under this convention the round sphere $\mathbb{S}^m(r) = \{x \in \mathbb{R}^{m + 1} : \|x\| = r\}$ ($m \ge 1$, $r > 0$) has $R(X, Y) Z = r^{-2}(\langle Y, Z \rangle X - \langle X, Z \rangle Y)$, $\mathrm{Ric} = \frac{m - 1}{r^2} g$, $\mathrm{scal} = \frac{m(m - 1)}{r^2}$, $\mathrm{diam}(\mathbb{S}^m(r)) = \pi r$, and $\mathrm{Vol}(\mathbb{S}^m(r)) = r^m \sigma_m$; in particular, $\mathbb{S}^1(r)$ denotes the circle of radius $r$, circumference $2 \pi r$, and geodesic diameter $\pi r$.
+
+For a continuous linear automorphism $B : \mathbb{R}^k \xrightarrow{\sim} \mathbb{R}^k$ ($k \ge 1$) generating the full-rank Euclidean lattice $\Lambda = B(\mathbb{Z}^k)$, we write
+\[
+\mathrm{covol}(\Lambda) = |\det B|, \qquad \mu(\Lambda) = \sup_{x \in \mathbb{R}^k} \inf_{z \in \mathbb{Z}^k} \|x - B z\|, \qquad \Theta(\Lambda) = \frac{\omega_k \mu(\Lambda)^k}{\mathrm{covol}(\Lambda)}
+\]
+for the covolume, covering radius (the exact Riemannian diameter of the flat quotient torus $\mathbb{T}_\Lambda^k = \mathbb{R}^k / \Lambda$), and sphere-covering density of $\Lambda$ \cite{CS99}. Note that $\Theta(s \Lambda) = \Theta(\Lambda)$ for all $s > 0$ and $\Theta(\Lambda) \ge 1$. For $k \ge 1$ and scale $c > 0$, the scaled \emph{permutohedral lattice} $c A_k^*$ lies in the zero-sum hyperplane $H_k = \{w \in \mathbb{R}^{k + 1} : \sum_{i = 0}^k w_i = 0\} \cong \mathbb{R}^k$ and is generated by the orthogonal projections onto $H_k$ of the standard basis vectors of $c \mathbb{Z}^{k + 1}$; we prove from first principles (Theorem 3.2) that
+\[
+\mathrm{covol}(c A_k^*) = \frac{c^k}{\sqrt{k + 1}}, \qquad \mu(c A_k^*) = c \sqrt{\frac{k(k + 2)}{12(k + 1)}}, \qquad \Theta(A_k^*) = \omega_k \sqrt{k + 1} \left(\frac{k(k + 2)}{12(k + 1)}\right)^{k/2}.
+\]
+
+\begin{theorem}[Lattice covering-density law, permutohedral amplification, and strict affirmative resolution for all $n \ge 3$]
+Let $n \ge 3$ and set $r_n := \sqrt{2 / (n(n - 1))} \in (0, 1)$ and $d_{\min}(n) := \pi r_n$.
+
+\begin{enumerate}
+\item (General lattice covering-density law.) For every full-rank lattice $\Lambda = B(\mathbb{Z}^{n - 2}) \subset \mathbb{R}^{n - 2}$ and every $d > d_{\min}(n)$, tuning the flat torus scale to $s = \sqrt{d^2 - d_{\min}(n)^2} / \mu(\Lambda)$ yields the closed smooth Riemannian $n$-manifold $M_{n, \Lambda}(d) := \mathbb{S}^2(r_n) \times \mathbb{T}_{s \Lambda}^{n - 2}$ with $\mathrm{diam}(M) = d$, $\mathrm{sec}_g \ge 0$, $0 \le \mathrm{Ric}_g \le \frac{n(n - 1)}{2} g$, $\mathrm{scal}_g = n(n - 1)$, and
+\[
+\mathrm{Vol}(M_{n, \Lambda}(d)) = \frac{8 \pi}{n(n - 1)} \frac{\omega_{n - 2} (d^2 - d_{\min}(n)^2)^{(n - 2)/2}}{\Theta(\Lambda)}.
+\]
+At $d = \pi$, this volume equals
+\[
+V_n(\Lambda) = \frac{8 \pi}{n(n - 1)} \left(1 - r_n^2\right)^{(n - 2)/2} \frac{\omega_{n - 2} \pi^{n - 2}}{\Theta(\Lambda)} = \frac{4}{\pi^2 (n - 1)} \left(1 - r_n^2\right)^{(n - 2)/2} \frac{\omega_n \pi^n}{\Theta(\Lambda)},
+\]
+and contracting the length scale by $(1 - \eta) \in (0, 1)$ produces diameter $(1 - \eta)\pi < \pi$, $\mathrm{sec} \ge 0$, $0 \le \mathrm{Ric} \le \frac{n(n - 1)}{2(1 - \eta)^2} g$, $\mathrm{scal} = \frac{n(n - 1)}{(1 - \eta)^2} > n(n - 1)$, and volume $(1 - \eta)^n V_n(\Lambda)$.
+\item (Explicit $n = 3$ witness.) At $n = 3$, $M_3 = \mathbb{S}^2(1/\sqrt{3}) \times (\mathbb{R} / L \mathbb{Z})$ with circumference $L = 2 \pi \sqrt{2/3}$ (isometric to $\mathbb{S}^2(1/\sqrt{3}) \times \mathbb{S}^1(\sqrt{2/3})$, whose circle factor has diameter $L / 2 = \pi \sqrt{2/3}$) has $\mathrm{diam}(M_3) = \pi$, $\mathrm{sec} \ge 0$, $0 \le \mathrm{Ric} \le 3 g$, $\mathrm{scal} = 6$, and
+\[
+\mathrm{Vol}(M_3) = \frac{8\sqrt{6}}{9} \pi^2 > 2 \pi^2 = \mathrm{Vol}(\mathbb{S}^3), \qquad \frac{\mathrm{Vol}(M_3)}{\mathrm{Vol}(\mathbb{S}^3)} = \frac{4\sqrt{6}}{9} \approx 1.08866211.
+\]
+\item (Orthogonal lattice family and sharp rate $\sqrt{2\pi / e}$.) For the orthogonal lattice $\Lambda = \mathbb{Z}^{n - 2}$, the volume
+\[
+V_n^{\mathrm{rect}} := \frac{8 \pi}{n(n - 1)} \left(2 \pi \sqrt{\frac{1 - r_n^2}{n - 2}}\right)^{n - 2}
+\]
+satisfies $V_n^{\mathrm{rect}} > \mathrm{Vol}(\mathbb{S}^n)$ for every $n \ge 3$ and
+\[
+\lim_{n \to \infty} \left(\frac{V_n^{\mathrm{rect}}}{\mathrm{Vol}(\mathbb{S}^n)}\right)^{1/n} = \sqrt{\frac{2\pi}{e}} \approx 1.52034690.
+\]
+\item (Permutohedral $A_{n - 2}^*$ amplification and sharp rate $\sqrt{6\pi / e}$.) For the permutohedral lattice $\Lambda = A_{n - 2}^*$, the volume
+\[
+V_n^{\mathrm{perm}} := \frac{8 \pi}{n(n - 1) \sqrt{n - 1}} \left(\pi \sqrt{\frac{12 (n - 1)(1 - r_n^2)}{n(n - 2)}}\right)^{n - 2}
+\]
+satisfies $V_n^{\mathrm{perm}} > \mathrm{Vol}(\mathbb{S}^n)$ for every $n \ge 3$, $V_3^{\mathrm{perm}} = V_3^{\mathrm{rect}}$, strict dominance $V_n^{\mathrm{rect}} < V_n^{\mathrm{perm}}$ for every $n \ge 4$, and
+\[
+\lim_{n \to \infty} \left(\frac{V_n^{\mathrm{perm}}}{\mathrm{Vol}(\mathbb{S}^n)}\right)^{1/n} = \sqrt{\frac{6\pi}{e}} \approx 2.63331808.
+\]
+\item (Strict affirmative resolution of \cite{GK18} in all dimensions $n \ge 3$.) For every $n \ge 3$, there exists a closed smooth Riemannian $n$-manifold $(M, g)$ with $\mathrm{diam}(M) < \pi$, $\mathrm{sec}_g \ge 0$, $\mathrm{Ric}_g \ge 0$, $\mathrm{scal}_g > n(n - 1)$, and $\mathrm{Vol}(M, g) > \mathrm{Vol}(\mathbb{S}^n)$.
+
+\end{enumerate}
+\end{theorem}
+
+Our second theorem completely settles the sphere-product conjecture of \cite{GK18}, simultaneously upgrading Theorem 1.1(5) to \textbf{simply connected} closed manifolds of \textbf{strictly positive Ricci curvature} in all dimensions $n \ge 5$.
+
+\begin{theorem}[Complete dichotomy and sharp exponential rate for Riemannian products of round spheres]
+Consider finite Riemannian products $M = \prod_{i = 1}^k \mathbb{S}^{m_i}(r_i)$ with $k \ge 1$, $m_i \ge 1$, $r_i > 0$, $\sum_{i = 1}^k m_i = n$, $\mathrm{diam}(M) = \pi \sqrt{\sum_{i = 1}^k r_i^2} \le \pi$ (so $\sum_{i = 1}^k r_i^2 \le 1$), and $\mathrm{scal}(M) = \sum_{i = 1}^k \frac{m_i(m_i - 1)}{r_i^2} \ge n(n - 1)$.
+
+\begin{enumerate}
+\item (Low-dimension upper bound and unique $n = 4$ rigidity.) If $n \in \{2, 3, 4\}$ and every factor has $m_i \ge 2$ (so $\mathrm{Ric}(M) > 0$ and $\pi_1(M) = 0$), then $\mathrm{Vol}(M) \le \mathrm{Vol}(\mathbb{S}^n)$. Moreover, among nontrivial products ($k \ge 2$), equality $\mathrm{Vol}(M) = \mathrm{Vol}(\mathbb{S}^n)$ holds if and only if $n = 4$, $k = 2$, $(m_1, m_2) = (2, 2)$, $r_1^2 + r_2^2 = 1$, and $r_1^2 \in \left\{\frac{3 + \sqrt{3}}{6}, \frac{3 - \sqrt{3}}{6}\right\}$; this boundary product is a closed simply connected Riemannian $4$-manifold with $\mathrm{diam} = \pi$, $\mathrm{sec} \ge 0$, $(3 - \sqrt{3}) g \le \mathrm{Ric} \le (3 + \sqrt{3}) g$, $\mathrm{scal} = 12$, and $\mathrm{Vol} = \frac{8}{3} \pi^2 = \mathrm{Vol}(\mathbb{S}^4)$.
+\item (Complete two-sphere dichotomy and sharp $(2, q)$ limit.) For every pair of integers $2 \le p \le q$, let $n = p + q$ and define the extremal squared radii and volume ratio
+\[
+x_+(p, q) = \frac{p(n - 1) + \sqrt{p q (n - 1)}}{n(n - 1)}, \qquad y_+(p, q) = \frac{q(n - 1) - \sqrt{p q (n - 1)}}{n(n - 1)},
+\]
+\[
+\mathcal{R}(p, q) = \frac{x_+(p, q)^{p/2} y_+(p, q)^{q/2} \sigma_p \sigma_q}{\sigma_{p + q}}.
+\]
+Then $x_+ > 0$, $y_+ > 0$, $x_+ + y_+ = 1$, $\frac{p(p - 1)}{x_+} + \frac{q(q - 1)}{y_+} = n(n - 1)$, and $\mathcal{R}(p, q) < \frac{3}{2}$ for all $2 \le p \le q$. For \textup{\textbf{every}} pair $(p, q) \ne (2, 2)$ with $2 \le p \le q$, one has strict exceedance $\mathcal{R}(p, q) > 1$, and a slight contraction of $\mathbb{S}^p(\sqrt{x_+}) \times \mathbb{S}^q(\sqrt{y_+})$ yields a closed simply connected Riemannian $n$-manifold with $\mathrm{diam} < \pi$, $\mathrm{sec} \ge 0$, $\mathrm{Ric} > 0$, $\mathrm{scal} > n(n - 1)$, and $\mathrm{Vol} > \mathrm{Vol}(\mathbb{S}^n)$. In particular, at $n = 5$ the explicit product $\mathbb{S}^2(\sqrt{2/3}) \times \mathbb{S}^3(\sqrt{1/3})$ already satisfies $\mathrm{diam} = \pi$, $\frac{3}{2} g \le \mathrm{Ric} \le 6 g$, $\mathrm{scal} = 21 > 20$, and $\mathrm{Vol} = \frac{16}{9\sqrt{3}} \pi^3 > \pi^3 = \mathrm{Vol}(\mathbb{S}^5)$ (ratio $\frac{16}{9\sqrt{3}} \approx 1.02640048$, while $\mathcal{R}(2, 3) \approx 1.09156977$), and as $q \to \infty$,
+\[
+\lim_{q \to \infty} \mathcal{R}(2, q) = 2(2 + \sqrt{2}) \exp\left(-\left(1 + \frac{1}{\sqrt{2}}\right)\right) \approx 1.23860727.
+\]
+\item (Exact multi-sphere simply connected exponential rate $2 / \sqrt{e}$.) For every $n \ge 5$, anchoring a single factor $\mathbb{S}^2(r_n)$ ($r_n^2 = \frac{2}{n(n - 1)}$) and equidistributing the remaining squared radius $1 - r_n^2$ across $k - 1$ spheres---namely $\mathbb{S}^2(r_n) \times (\mathbb{S}^2(\sqrt{u_n}))^{k - 1}$ when $n = 2 k$ is even ($u_n = \frac{1 - r_n^2}{k - 1}$) and $\mathbb{S}^2(r_n) \times \mathbb{S}^3(\sqrt{u_n}) \times (\mathbb{S}^2(\sqrt{u_n}))^{k - 2}$ when $n = 2 k + 1$ is odd ($u_n = \frac{1 - r_n^2}{k - 1}$)---produces a closed simply connected Riemannian $n$-manifold of volume $V_n^{\mathrm{tow}}$ with $\mathrm{diam} = \pi$, $\mathrm{sec} \ge 0$, $\mathrm{Ric} > 0$, and $\mathrm{scal} \ge n(n - 1)$ (indeed strictly $> n(n - 1)$) satisfying
+\[
+\lim_{n \to \infty} \left(\frac{V_n^{\mathrm{tow}}}{\mathrm{Vol}(\mathbb{S}^n)}\right)^{1/n} = \frac{2}{\sqrt{e}} \approx 1.21306132.
+\]
+Conversely, for \textup{\textbf{every}} finite list of round spheres with $m_i \ge 2$, $r_i > 0$, $\sum_{i = 1}^k m_i = n$, and $\sum_{i = 1}^k r_i^2 \le \alpha^2$ ($\alpha > 0$)---even with \textup{\textbf{no}} scalar curvature hypothesis---one has the universal volume bound
+\[
+\prod_{i = 1}^k \left(r_i^{m_i} \sigma_{m_i}\right) \le \left(\sqrt{\frac{8 \pi \alpha^2}{n}}\right)^n,
+\]
+so at $\alpha = 1$, for every $\eta > 0$ and all sufficiently large $n$, every diameter-$\pi$ product of round spheres of factor dimensions $m_i \ge 2$ satisfies $(\mathrm{Vol}(M) / \mathrm{Vol}(\mathbb{S}^n))^{1/n} \le 2 / \sqrt{e} + \eta$.
+
+\end{enumerate}
+\end{theorem}
+
+Notice the striking contrast between bounded and unbounded numbers of sphere factors: every two-sphere product satisfies $\mathrm{Vol} / \sigma_n < 3/2$ uniformly in $(p, q)$, whereas multi-sphere towers grow exponentially as $(2 / \sqrt{e + o(1)})^n$ (with $V_n^{\mathrm{tow}} > \sigma_n$ for every $n \ge 10$; e.g., $V_{10}^{\mathrm{tow}} / \sigma_{10} \approx 1.199665$ and $V_{50}^{\mathrm{tow}} / \sigma_{50} \approx 588.411574$).
+
+\begin{theorem}[Two-sided almost-Einstein pinching and quantitative high-dimensional asymptotic for Bray's threshold]
+For every integer $n \ge 5$, there exists a closed simply connected smooth Riemannian $n$-manifold $(M_n, g_n)$ with $\mathrm{diam}(M_n) < \pi$, $\mathrm{sec}_{g_n} \ge 0$, $\mathrm{scal}_{g_n} > n(n - 1)$, $\mathrm{Vol}(M_n, g_n) > \mathrm{Vol}(\mathbb{S}^n)$, and two-sided Ricci pinching $r_{\mathrm{lo}} g_n \le \mathrm{Ric}_{g_n} \le r_{\mathrm{hi}} g_n$ satisfying
+\[
+\left(1 - \frac{1}{\sqrt{n - 1}} - \frac{1}{n - 1}\right)(n - 1) < r_{\mathrm{lo}}, \qquad r_{\mathrm{hi}} < \left(1 + \frac{2}{\sqrt{n - 1}}\right)(n - 1).
+\]
+In particular, for every $\varepsilon > 0$ and all sufficiently large $n$, $(1 - \varepsilon)(n - 1) g_n \le \mathrm{Ric}_{g_n} \le (1 + \varepsilon)(n - 1) g_n$, so the optimal constant $\varepsilon_n \in (0, 1)$ in Bray's scalar-Ricci volume comparison theorem \cite{Bra01,JLW26} satisfies $\varepsilon_n > 1 - \frac{1}{\sqrt{n - 1}} - \frac{1}{n - 1} \to 1$ as $n \to \infty$ even if one additionally imposes $\mathrm{diam}(M) < \pi$, $\mathrm{sec}_g \ge 0$, $\pi_1(M) = 0$, and an upper Ricci pinching bound $\mathrm{Ric}_g \le (1 + 2(n - 1)^{-1/2})(n - 1) g$. Moreover, the balanced optimal volume ratios converge to a strictly super-unit limit:
+\[
+\lim_{n \to \infty} \mathcal{R}\left(\lfloor n / 2 \rfloor,\, n - \lfloor n / 2 \rfloor\right) = \sqrt{2}\, e^{-1/4} \approx 1.10139063.
+\]
+
+\end{theorem}
+
+\begin{theorem}[Arbitrary-diameter scaling and sub-spherical thresholds]
+Let $n \ge 3$ and put $d_{\min}(n) := \pi \sqrt{2 / (n(n - 1))}$.
+
+\begin{enumerate}
+\item \textup{(Arbitrary-diameter permutohedral scaling and unique single-$\mathbb{S}^2$ optimality.)} Define
+\[
+C_n^{\mathrm{perm}} := \frac{8 \pi}{n(n - 1) \sqrt{n - 1}} \left(\sqrt{\frac{12(n - 1)}{n(n - 2)}}\right)^{n - 2} = \frac{8 \pi}{n(n - 1)} \frac{\omega_{n - 2}}{\Theta(A_{n - 2}^*)}.
+\]
+For every $d > d_{\min}(n)$, the permutohedral product $M_{n, A_{n - 2}^*}(d)$ realizes a closed Riemannian $n$-manifold with $\mathrm{diam} = d$, $\mathrm{sec} \ge 0$, $0 \le \mathrm{Ric} \le \frac{n(n - 1)}{2} g$, $\mathrm{scal} = n(n - 1)$, and volume $V_n^{\mathrm{perm}}(d) = C_n^{\mathrm{perm}} (d^2 - d_{\min}(n)^2)^{(n - 2)/2}$, so that
+\[
+\lim_{d \to \infty} \frac{V_n^{\mathrm{perm}}(d)}{d^{n - 2}} = C_n^{\mathrm{perm}} > 0.
+\]
+Conversely, for every sphere-lattice-torus product $M = \left(\prod_{i = 1}^\ell \mathbb{S}^{m_i}(r_i)\right) \times \mathbb{T}_\Lambda^k$ with $m_i \ge 1$, $r_i > 0$, $k \ge 1$, $\sum_{i = 1}^\ell m_i + k = n$, normalized scalar curvature $\sum_{i = 1}^\ell \frac{m_i(m_i - 1)}{r_i^2} = n(n - 1)$, and $\mathrm{diam}(M)^2 = \pi^2 \sum_{i = 1}^\ell r_i^2 + \mu(\Lambda)^2 \le d^2$, one necessarily has $k \le n - 2$ and strict diameter lower bound $d > d_{\min}(n)$ (so the exponent $n - 2$ in $d^{n - 2}$ is uniquely attained when the spherical part is a single $2$-sphere $\mathbb{S}^2(r_1)$ and $k = n - 2$). Furthermore, for $M = \mathbb{S}^2(r_1) \times \mathbb{T}_\Lambda^{n - 2}$ with $\frac{2}{r_1^2} \ge n(n - 1)$ (i.e., $0 < r_1 \le r_n$) and $\pi^2 r_1^2 + \mu(\Lambda)^2 \le d^2$, whenever $d \ge \frac{\pi}{\sqrt{n - 1}}$ (which includes $d = \pi$ and all large $d$), one has the sharp inequality
+\[
+\mathrm{Vol}\left(\mathbb{S}^2(r_1) \times \mathbb{T}_\Lambda^{n - 2}\right) \le \frac{8 \pi}{n(n - 1)} \frac{\omega_{n - 2}}{\Theta(\Lambda)} \left(d^2 - d_{\min}(n)^2\right)^{(n - 2)/2},
+\]
+with equality if and only if $r_1 = \sqrt{2 / (n(n - 1))}$ and $\pi^2 r_1^2 + \mu(\Lambda)^2 = d^2$.
+\item \textup{(Strict sub-spherical diameter thresholds.)}
+\par\smallskip\noindent\textup{(Dimension $n = 3$.)} $\sqrt{43/48} \approx 0.94648472 < 1$, and for every $d > \sqrt{43/48}\,\pi$ there exists a closed smooth Riemannian $3$-manifold with $\mathrm{diam}(M) = d$, $\mathrm{sec} \ge 0$, $0 \le \mathrm{Ric} \le 3 g$, $\mathrm{scal} = 6$, and $\mathrm{Vol}(M) > 2 \pi^2 = \mathrm{Vol}(\mathbb{S}^3)$.
+\par\smallskip\noindent\textup{(High-dimensional $\mathrm{Ric} \ge 0$ regime.)} $\sqrt{e / (6\pi)} \approx 0.37974904 < 1$, and for every $\alpha > \sqrt{e / (6\pi)}$ and all sufficiently large $n$ there exists a closed smooth Riemannian $n$-manifold with $\mathrm{diam}(M) = \alpha \pi$, $\mathrm{sec} \ge 0$, $0 \le \mathrm{Ric} \le \frac{n(n - 1)}{2} g$, $\mathrm{scal} = n(n - 1)$, and $\mathrm{Vol}(M) > \mathrm{Vol}(\mathbb{S}^n)$.
+\par\smallskip\noindent\textup{(Sharp high-dimensional $\mathrm{Ric} > 0$, $\pi_1 = 0$ sphere-product threshold.)} We have $\sqrt{e}/2 \approx 0.82436064 < 1$: for every $\alpha > \frac{\sqrt{e}}{2}$ and all sufficiently large $n$ there exists a closed simply connected smooth Riemannian $n$-manifold (given by a rescaled sphere tower) with $\mathrm{diam}(M) = \alpha \pi$, $\mathrm{sec} \ge 0$, $\mathrm{Ric} > 0$, $\mathrm{scal} \ge n(n - 1)$, and $\mathrm{Vol}(M) > \mathrm{Vol}(\mathbb{S}^n)$; conversely, for every $0 < \alpha < \frac{\sqrt{e}}{2}$ and all sufficiently large $n$, every product of round spheres $\prod_{i = 1}^k \mathbb{S}^{m_i}(r_i)$ with $m_i \ge 2$, $\sum_{i = 1}^k m_i = n$, and $\mathrm{diam}(M) \le \alpha \pi$ satisfies $\mathrm{Vol}(M) < \mathrm{Vol}(\mathbb{S}^n)$.
+
+\end{enumerate}
+\end{theorem}
+
+Table 1 summarizes the exact volume ratios $\mathrm{Vol}(M) / \mathrm{Vol}(\mathbb{S}^n)$ and their $n$-th roots at $\mathrm{diam}(M) = \pi$ and $\mathrm{scal}_g \ge n(n - 1)$ across the four families of Theorems 1.1--1.3, illustrating the strict hierarchy of asymptotic exponential bases
+\[
+1 \;<\; \frac{2}{\sqrt{e}} \approx 1.21306 \;<\; \sqrt{\frac{2\pi}{e}} \approx 1.52035 \;<\; \sqrt{\frac{6\pi}{e}} \approx 2.63332 \;<\; \pi \approx 3.14159.
+\]
+
+\begin{table}[htbp]
+\centering
+\caption{Normalized volume ratios and $n$th roots for orthogonal sphere-torus products $M_n^{\mathrm{rect}}$, permutohedral sphere-torus products $M_n^{\mathrm{perm}}$, balanced two-sphere products, and multi-sphere towers (at diameter $\le \pi$ and $\mathrm{scal} \ge n(n - 1)$).}
+\label{tab:volratios}
+\scriptsize
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$n$ & $V_n^{\mathrm{rect}}/\sigma_n$ & $(V_n^{\mathrm{rect}}/\sigma_n)^{1/n}$ & $V_n^{\mathrm{perm}}/\sigma_n$ & $(V_n^{\mathrm{perm}}/\sigma_n)^{1/n}$ & $\mathcal{R}(\lfloor n/2\rfloor,\lceil n/2\rceil)$ & $V_n^{\mathrm{tow}}/\sigma_n$ \\
+\midrule
+$3$ & $1.088662$ & $1.02872$ & $1.088662$ & $1.02872$ & --- & --- \\
+$4$ & $1.308997$ & $1.06963$ & $1.700437$ & $1.14193$ & $1.000000$ & --- \\
+$5$ & $1.651892$ & $1.10560$ & $3.070921$ & $1.25157$ & $1.091570$ & $0.683052$ \\
+$6$ & $2.149381$ & $1.13602$ & $6.007701$ & $1.34829$ & $1.053722$ & $0.871111$ \\
+$8$ & $3.861307$ & $1.18397$ & $26.398134$ & $1.50556$ & $1.071429$ & $0.996265$ \\
+$10$ & $7.303642$ & $1.21998$ & $129.381825$ & $1.62625$ & $1.079867$ & $1.199665$ \\
+$12$ & $14.289828$ & $1.24811$ & $677.632352$ & $1.72154$ & $1.084711$ & $1.494265$ \\
+$20$ & $252.841364$ & $1.31869$ & $7.195733 \times 10^5$ & $1.96270$ & $1.092754$ & $4.342794$ \\
+$50$ & $2.996113 \times 10^7$ & $1.41101$ & $7.443825 \times 10^{17}$ & $2.27738$ & $1.098373$ & $588.411574$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Table 1.} Volume ratios $\mathrm{Vol}(M) / \sigma_n$ at $\mathrm{diam}(M) = \pi$ and $\mathrm{scal}_g \ge n(n - 1)$ for orthogonal sphere-torus products, permutohedral $A_{n - 2}^*$ sphere-torus products, balanced simply connected two-sphere products (note $\mathcal{R}(4, 4) = 15 / 14$ exactly), and simply connected $\mathbb{S}^2(r_n)$-anchored sphere towers.
+
+\section{Riemannian Curvature, Half-Integer Stirling Bounds, and Round Spheres}
+
+\subsection{Local orthonormal frames, Gamma-Stirling bounds, and low dimensions}
+
+To certify our curvature predicates non-vacuously at every point of a smooth Riemannian $n$-manifold $(M, g)$, we first construct smooth local orthonormal frames and global compactly supported extensions: for every $x \in M$ there exists a globally smooth $n$-tuple of vector fields $(E_1, \dots, E_n)$ orthonormal on a neighborhood of $x$ (via Gram-Schmidt orthonormalization of a coordinate frame followed by a smooth radial cutoff in a chart), and every tangent vector $v \in T_x M$ extends to a globally smooth vector field $X$ with $X(x) = v$.
+
+For the sphere and ball volumes $\sigma_m = 2 \pi^{(m + 1)/2} / \Gamma((m + 1)/2)$ and $\omega_k = \pi^{k/2} / \Gamma(k/2 + 1)$, the functional equation $\Gamma(z + 1) = z \Gamma(z)$ and $\Gamma(1/2) = \sqrt{\pi}$ yield the two-step recurrence $\sigma_{m + 2} = \frac{2\pi}{m + 1} \sigma_m$, the sphere-ball relation $\sigma_m = \frac{2\pi}{m - 1} \omega_{m - 2}$ and $\omega_{n - 2} = \frac{n}{2\pi} \omega_n$ for $n \ge 3$, and the closed values $\sigma_0 = 2$, $\sigma_1 = 2 \pi$, $\sigma_2 = 4 \pi$, $\sigma_3 = 2 \pi^2$, $\sigma_4 = \frac{8}{3} \pi^2$, $\sigma_5 = \pi^3$, and $\sigma_6 = \frac{16}{15} \pi^3$. To analyze two-sphere products simultaneously in all dimensions $(p, q) \ne (2, 2)$ without large finite case checks, we establish a sharp two-sided Robbins-Stirling inequality at \textbf{both} integer and half-integer arguments.
+
+\begin{lemma}[Uniform half-integer Stirling bounds]
+For every integer $m \ge 1$,
+\[
+0 \le \log \Gamma\left(\frac{m}{2}\right) - \left(\frac{m - 1}{2} \log\frac{m}{2} - \frac{m}{2} + \frac{1}{2} \log(2\pi)\right) \le \frac{1}{6 m}.
+\]
+
+\end{lemma}
+
+\begin{proof}
+Set $\delta_m := \log \Gamma(m/2) - \left(\frac{m - 1}{2} \log\frac{m}{2} - \frac{m}{2} + \frac{1}{2} \log(2\pi)\right)$. By $\Gamma(m/2 + 1) = \frac{m}{2} \Gamma(m/2)$, the two-step increment is
+\[
+\delta_m - \delta_{m + 2} = \frac{m + 1}{2} \log\left(1 + \frac{2}{m}\right) - 1 = \frac{m + 1}{2} \log\frac{1 + t}{1 - t} - 1, \qquad t := \frac{1}{m + 1} \in \left(0, \frac{1}{3}\right].
+\]
+Since $\frac{1}{2 t} \log\frac{1 + t}{1 - t} = \sum_{j = 0}^\infty \frac{t^{2 j}}{2 j + 1}$, differentiation confirms strictly that
+\[
+0 < \frac{t^2}{3} < \frac{1}{2 t} \log\frac{1 + t}{1 - t} - 1 < \frac{t^2}{3(1 - t^2)} = \frac{1}{3 m (m + 2)},
+\]
+whence $0 < \delta_m - \delta_{m + 2} < \frac{1}{6 m} - \frac{1}{6(m + 2)}$ for all $m \ge 1$ (with $t \in (0, 1/2]$). Along even $m = 2 k$, the standard integer Stirling formula gives $\delta_{2 k} \to 0$; along odd $m = 2 k + 1$, Legendre's duplication formula $\Gamma(k + 1/2) = \frac{(2 k - 1)\dots 1}{2^k} \sqrt{\pi} = \frac{\Gamma(2 k + 1)}{4^k \Gamma(k + 1)} \sqrt{\pi}$ gives $\delta_{2 k + 1} = \delta_{2 k} - \delta_k + o(1) \to 0$. Telescoping $0 < \delta_m - \delta_{m + 2} < \frac{1}{6 m} - \frac{1}{6(m + 2)}$ to infinity along each parity yields $0 < \delta_m < \frac{1}{6 m}$ for all $m \ge 1$.
+\end{proof}
+
+As an immediate consequence, as $n \to \infty$,
+\[
+\frac{1}{n} \log \sigma_n - \frac{1}{2} \bigl(\log(2 \pi e) - \log n\bigr) \longrightarrow 0.
+\]
+
+\begin{proposition}[Low-dimension impossibility for $n = 1, 2$]
+
+\begin{enumerate}
+\item In dimension $n = 2$, any local smooth orthonormal frame $(e_1, e_2)$ satisfies $\mathrm{scal}_g = 2 \langle R(e_1, e_2) e_2, e_1 \rangle_g = 2 K_g$ (by skew-symmetry of $R$). For any $C^2$ radial Jacobi profile $j : [0, r] \to \mathbb{R}$ ($r \ge 0$) satisfying $j(0) = 0$, $j'(0) = 1$, $j'' = -K j$, $j > 0$ on $(0, r)$, and $K \ge 1$ on $[0, r]$, the Wronskian $W(t) = j'(t) \sin t - j(t) \cos t$ satisfies $W(0) = 0$ and $W'(t) = (1 - K(t)) j(t) \sin t \le 0$ on $[0, \min(r, \pi)]$, so $W(t) \le 0$ and $(j(t) / \sin t)' = W(t) / \sin^2 t \le 0$ on $(0, \min(r, \pi))$, yielding $j(t) \le \sin t$ there by $\lim_{t \to 0^+} j(t) / \sin t = 1$; if $r > \pi$ then $0 < j(\pi) = \lim_{t \to \pi^-} j(t) \le \lim_{t \to \pi^-} \sin t = 0$, a contradiction, hence $r \le \pi$, $j(t) \le \sin t$ on $[0, r]$, and $2 \pi \int_0^r j(t)\,dt \le 2 \pi \int_0^\pi \sin t\,dt = 4 \pi = \sigma_2$.
+\item In dimension $n = 1$, let $(M, d, \mu)$ be a compact metric measure space with $\mathrm{diam}(M) \le d$ admitting a unit-speed geodesic parametrization $\gamma : \mathbb{R} \to M$ based at $x_0 = \gamma(0)$ (so every $y \in M$ equals $\gamma(s)$ for some $|s| \le d(x_0, y)$, and $\mu(\gamma([a, b])) \le b - a$ for $a \le b$). Then $M \subseteq \gamma([-d, d])$, so $\mu(M) \le 2 d$, and $\mu(M) \le 2 \pi = \sigma_1$ whenever $d \le \pi$.
+
+\end{enumerate}
+\end{proposition}
+
+\subsection{First-principles round spheres \texorpdfstring{$\mathbb{S}^m(r)$}{Sm(r)} and isometric ambient Gauss engine}
+
+For every $m \ge 1$ and $r > 0$, we construct $\mathbb{S}^m(r) = \{x \in \mathbb{R}^{m + 1} : \|x\| = r\}$ as a compact, connected, second-countable, boundaryless $C^\infty$ manifold via the two-chart stereographic atlas $(\varphi_N, \varphi_S)$ from the north and south poles $\pm r e_0$:
+\[
+\varphi_N(x)_i = \frac{x_{i + 1}}{r - x_0}, \qquad \varphi_N^{-1}(u) = \left(\frac{r(\|u\|^2 - 1)}{\|u\|^2 + 1},\, \frac{2 r u}{\|u\|^2 + 1}\right) \qquad (u \in \mathbb{R}^m),
+\]
+with $\varphi_S = \varphi_N \circ \iota$ for the reflection $\iota(x_0, x') = (-x_0, x')$ and smooth transition $(\varphi_S \circ \varphi_N^{-1})(u) = u / \|u\|^2$ on $\mathbb{R}^m \setminus \{0\}$. For $m \ge 2$, $\varphi_N(\mathrm{dom}\,\varphi_N \cap \mathrm{dom}\,\varphi_S) = \mathbb{R}^m \setminus \{0\}$ is path-connected, and a self-contained Lebesgue-number path-subdivision proof of the trivial-$\pi_1$ Seifert-van Kampen theorem establishes that $\mathbb{S}^m(r)$ is simply connected.
+
+The differential of the inclusion $\mathrm{val} : \mathbb{S}^m(r) \hookrightarrow \mathbb{R}^{m + 1}$ gives a smooth fiberwise linear embedding $\mathrm{emb}_p : T_p \mathbb{S}^m(r) \to \mathbb{R}^{m + 1}$ onto $p^\perp$ with orthogonal-projection left inverse given by $\mathrm{prj}_p(w) = \mathrm{emb}_p^{-1}(w - r^{-2}\langle w, p \rangle p)$, inducing the conformally flat round metric $g_p(u, v) = \langle \mathrm{emb}_p u, \mathrm{emb}_p v \rangle = \frac{4 r^2}{(\|u\|^2 + 1)^2} \langle \xi, \eta \rangle$ in stereographic coordinates.
+
+\begin{enumerate}
+\item \emph{Riemannian distance, diameter, and minimizing geodesics.} For any $p, q \in \mathbb{S}^m(r)$ with angle $\theta = \arccos(\langle p, q \rangle / r^2) \in [0, \pi]$, the unit-orthogonal great-circle arc $\gamma(t) = \cos(\theta t)\, p + \sin(\theta t)\, w$ ($\|w\| = r$, $\langle p, w \rangle = 0$) has constant speed $r \theta$, proving $d_g(p, q) \le r \theta$. Conversely, for every $s \in (0, 1)$ and every piecewise-$C^1$ curve $c : [0, 1] \to \mathbb{S}^m(r)$ from $p$ to $q$, the regularized function $g_s(t) = r \arccos(s \langle p, c(t) \rangle / r^2)$ is $C^1$ with $g_s'(t) \le \|c'(t)\|$ by Cauchy-Schwarz on $c(t)^\perp$; integrating over $[0, 1]$ and letting $s \to 1^-$ gives $d_g(p, q) = r \arccos(\langle p, q \rangle / r^2)$ and $\mathrm{diam}(\mathbb{S}^m(r)) = \pi r$ (attained on antipodal pairs $q = -p$).
+\item \emph{General isometric ambient Gauss package and curvature.} Let $(M^n, g)$ carry a smooth fiberwise isometric embedding $\mathrm{emb}_p : T_p M \to \mathbb{R}^N$ with smooth adjoint $\mathrm{prj}_p : \mathbb{R}^N \to T_p M$, a symmetric normal second fundamental form $\mathrm{II}_p : T_p M \times T_p M \to \mathbb{R}^N$ satisfying $\mathrm{prj}_p(\mathrm{II}_p(u, v)) = 0$, and connection $\nabla_X Y = \mathrm{prj}(D_X(\mathrm{emb}\,Y))$ obeying the Gauss identity $D_X(\mathrm{emb}\,Y) = \mathrm{emb}(\nabla_X Y) + \mathrm{II}(X, Y)$ together with the Lie-bracket relation $\mathrm{emb}[X, Y] = D_X(\mathrm{emb}\,Y) - D_Y(\mathrm{emb}\,X)$. Differentiating $\langle \mathrm{emb}\,Y, \mathrm{emb}\,Z \rangle = g(Y, Z)$ and $\langle \mathrm{II}(Y, Z), \mathrm{emb}\,W \rangle = 0$ and applying symmetry of second derivatives yields that $\nabla$ is the Levi-Civita connection of $(M, g)$ and satisfies Gauss's equation
+\[
+\langle R(X, Y) Z, W \rangle_g = \langle \mathrm{II}(Y, Z), \mathrm{II}(X, W) \rangle - \langle \mathrm{II}(X, Z), \mathrm{II}(Y, W) \rangle.
+\]
+For $\mathbb{S}^m(r)$ ($N = m + 1$), $\mathrm{II}_p(u, v) = -r^{-2} g_p(u, v)\, p$, giving immediately $R(X, Y) Z = r^{-2}(\langle Y, Z \rangle X - \langle X, Z \rangle Y)$, $\mathrm{sec} = r^{-2} \ge 0$, $\mathrm{Ric} = \frac{m - 1}{r^2} g$, and $\mathrm{scal} = \frac{m(m - 1)}{r^2}$.
+\item \emph{Riemannian volume and unit-sphere calibration.} Pushing $(2 r / (\|u\|^2 + 1))^m\,du$ forward along $\varphi_N^{-1}$ defines the Riemannian volume measure $\mu_{\mathbb{S}^m(r)}$ (the inversion Jacobian $|\det D(u / \|u\|^2)| = \|u\|^{-2 m}$ preserves the stereographic density on $\varphi_S$, and the singleton south pole has measure zero). Evaluating the integral via the Schwinger-Laplace identity $(1 + \|u\|^2)^{-m} = \Gamma(m)^{-1} \int_0^\infty t^{m - 1} e^{-t} e^{-t \|u\|^2}\,dt$, Tonelli's theorem, the Gaussian integral $\int_{\mathbb{R}^m} e^{-t \|u\|^2}\,du = (\pi / t)^{m/2}$, and Legendre's duplication formula for $\Gamma(m) / \Gamma(m/2)$ yields $\mathrm{Vol}(\mathbb{S}^m(r)) = r^m \sigma_m$. Specializing to $r = 1$ verifies that $\mathbb{S}^n$ simultaneously achieves $\mathrm{diam}(\mathbb{S}^n) = \pi$, $\mathrm{Ric} = (n - 1) g$, $\mathrm{scal} = n(n - 1)$, and $\mathrm{Vol}(\mathbb{S}^n) = \sigma_n$, calibrating all curvature and volume definitions.
+
+\end{enumerate}
+\section{Full-Rank Lattice Flat Tori and the Permutohedral Lattice \texorpdfstring{$A_k^*$}{Ak*}}
+
+\subsection{Quotient flat tori \texorpdfstring{$\mathbb{T}_\Lambda^k$}{Tk(Lambda)} and Riemannian product manifolds}
+
+Let $B : \mathbb{R}^k \xrightarrow{\sim} \mathbb{R}^k$ be a continuous linear automorphism and $\Lambda = B(\mathbb{Z}^k)$. Since $\|B z\| \ge \|B^{-1}\|^{-1} \|z\|$, the minimum lattice vector length is positive; setting $\rho_B := \frac{1}{4} \|B^{-1}\|^{-1} > 0$, the quotient projection $\pi_\Lambda : \mathbb{R}^k \to \mathbb{T}_\Lambda^k = \mathbb{R}^k / \Lambda$ carries the quotient metric $d([x], [y]) = \inf_{z \in \mathbb{Z}^k} \|x - y - B z\|$ (attained for every pair by discreteness), making $\mathbb{T}_\Lambda^k$ a compact, connected, second-countable metric space whose open $\rho_B$-balls are locally isometric via $\pi_\Lambda$ to Euclidean $\rho_B$-balls. Their local inverses form a $C^\infty$ atlas with pure translation transition maps (differential $\mathrm{id}_{\mathbb{R}^k}$). Endowing $\mathbb{T}_\Lambda^k$ with the constant Euclidean inner product on tangent spaces:
+
+\begin{itemize}
+\item straight-line segments joining minimal lattice lifts have length $d([x], [y])$, while subdividing any $C^1$ curve into subintervals fitting inside $\rho_B$-charts yields $d_{\mathrm{Riem}} = d$, proving that $\mathbb{T}_\Lambda^k$ is a smooth Riemannian $k$-manifold with minimizing geodesics and exact diameter $\mathrm{diam}(\mathbb{T}_\Lambda^k) = \mu(\Lambda)$ (attained by compactness of the fundamental parallelotope $P_B = B([0, 1)^k)$);
+\item the Euclidean directional derivative on $\Lambda$-periodic lifts is the flat Levi-Civita connection with $R \equiv 0$, hence $\mathrm{sec} \equiv 0$, $\mathrm{Ric} \equiv 0$, and $\mathrm{scal} \equiv 0$ (and $\mathrm{II} \equiv 0$ in the local-lift ambient Gauss formulation);
+\item pushing forward restricted Lebesgue measure $\mathrm{vol}|_{P_B}$ along $\pi_\Lambda$ yields the Riemannian volume measure $\mu_{\mathbb{T}_\Lambda^k}$ (by countable $\Lambda$-tiling of every $\rho_B$-ball and the linear Jacobian $\mathrm{vol}(P_B) = |\det B|$), giving $\mathrm{Vol}(\mathbb{T}_\Lambda^k) = \mathrm{covol}(\Lambda) = \omega_k \mu(\Lambda)^k / \Theta(\Lambda)$.
+
+\end{itemize}
+For the orthogonal lattice $B = L \cdot \mathrm{id}_{\mathbb{R}^k}$ ($L > 0$, $k \ge 1$), one immediately obtains $\mathrm{covol}(L \mathbb{Z}^k) = L^k$, $\mu(L \mathbb{Z}^k) = \frac{L}{2} \sqrt{k}$ (attained at $(\frac{L}{2}, \dots, \frac{L}{2})$), and $\Theta(L \mathbb{Z}^k) = \omega_k (\sqrt{k} / 2)^k$.
+
+\begin{proposition}[Riemannian product manifolds]
+Let $(M_1^{n_1}, g_1, \mu_1)$ and $(M_2^{n_2}, g_2, \mu_2)$ be closed smooth Riemannian manifolds admitting constant-speed minimizing geodesics and isometric ambient Gauss packages with bounds $\mathrm{sec}_{g_\ell} \ge 0$, $a_\ell g_\ell \le \mathrm{Ric}_{g_\ell} \le b_\ell g_\ell$, and $\mathrm{scal}_{g_\ell} \ge s_\ell$ for $\ell = 1, 2$. Equip $M_1 \times M_2$ with the product distance $d((x_1, x_2), (y_1, y_2)) = \bigl(d_1(x_1, y_1)^2 + d_2(x_2, y_2)^2\bigr)^{1/2}$, the product smooth atlas modeled on $\mathbb{R}^{n_1 + n_2} \cong \mathbb{R}^{n_1} \oplus^\perp \mathbb{R}^{n_2}$, the orthogonal direct-sum Riemannian metric $g_1 \oplus g_2$, and the product Borel measure $\mu_1 \otimes \mu_2$. Then $(M_1 \times M_2, g_1 \oplus g_2, \mu_1 \otimes \mu_2)$ is a closed smooth Riemannian $(n_1 + n_2)$-manifold (simply connected whenever both $M_1$ and $M_2$ are simply connected) admitting minimizing geodesics and an isometric ambient Gauss package into $\mathbb{R}^{N_1 + N_2}$, with
+\[
+\mathrm{diam}(M_1 \times M_2) = \sqrt{\mathrm{diam}(M_1)^2 + \mathrm{diam}(M_2)^2}, \qquad \mathrm{Vol}(M_1 \times M_2) = \mathrm{Vol}(M_1)\, \mathrm{Vol}(M_2),
+\]
+\[
+\mathrm{sec}_{g_1 \oplus g_2} \ge 0, \quad \min(a_1, a_2) (g_1 \oplus g_2) \le \mathrm{Ric}_{g_1 \oplus g_2} \le \max(b_1, b_2) (g_1 \oplus g_2), \quad \mathrm{scal}_{g_1 \oplus g_2} \ge s_1 + s_2.
+\]
+
+\end{proposition}
+
+\begin{proof}
+Constant-speed product geodesics achieve $\sqrt{d_1^2 + d_2^2}$, while for any $C^1$ curve $\gamma = (\gamma_1, \gamma_2)$ with $D = \sqrt{d_1^2 + d_2^2} > 0$, the Cauchy--Schwarz bound $\frac{d_1}{D} \|\gamma_1'\| + \frac{d_2}{D} \|\gamma_2'\| \le (\|\gamma_1'\|^2 + \|\gamma_2'\|^2)^{1/2} = \|\gamma'\|$ integrates to $D \le \frac{d_1}{D} L(\gamma_1) + \frac{d_2}{D} L(\gamma_2) \le L(\gamma)$. For curvature, the direct-sum embedding $\mathrm{emb} = \mathrm{emb}_1 \oplus \mathrm{emb}_2$ carries the block-diagonal second fundamental form $\mathrm{II}((u_1, u_2), (v_1, v_2)) = (\mathrm{II}_1(u_1, v_1), \mathrm{II}_2(u_2, v_2))$, so mixed Gauss terms vanish orthogonally and any orthonormal frame $(f_1, \dots, f_{n_1 + n_2})$ decomposes via Parseval's identity into two tight frames on $T_{x_1} M_1$ and $T_{x_2} M_2$, yielding $\mathrm{sec} \ge 0$, $\mathrm{Ric}(u, u) = \mathrm{Ric}_1(u_1, u_1) + \mathrm{Ric}_2(u_2, u_2) \in [\min(a_1, a_2) \|u\|^2, \max(b_1, b_2) \|u\|^2]$, and $\mathrm{scal} = \mathrm{scal}_1 + \mathrm{scal}_2 \ge s_1 + s_2$. For volume, block-diagonal multiplicativity of $\det$ gives $\sqrt{\det(g_1 \oplus g_2)} = \sqrt{\det g_1} \sqrt{\det g_2}$ and Tonelli's theorem then yields $(\mu_1 \otimes \mu_2)(S) = \int_{\varphi(S)} \sqrt{\det(g_1 \oplus g_2)}\,dw$. (For $\mathbb{T}_\Lambda^k$, a standard global isometric embedding $\mathbb{T}_\Lambda^k \to \mathbb{R}^k$ does not exist globally, but $\mathrm{emb}_p = \mathrm{id}_{\mathbb{R}^k}$ and $\mathrm{II}_p \equiv 0$ satisfy the entire fiberwise ambient Gauss package globally because the tangent bundle of $\mathbb{T}_\Lambda^k$ is canonically trivialized with identity transition maps.)
+\end{proof}
+
+\subsection{Exact covolume and covering radius of the permutohedral lattice \texorpdfstring{$A_k^*$}{Ak*}}
+
+To amplify volume far beyond orthogonal tori in all dimensions $n \ge 4$, we formalize the dual root lattice $A_k^*$ \cite{CS82,CS99} intrinsically on $\mathbb{R}^k$ via the orthonormal Helmert frame $\{u_0, \dots, u_{k - 1}\}$ of the zero-sum hyperplane $H_k = \{w \in \mathbb{R}^{k + 1} : \sum_{i = 0}^k w_i = 0\}$:
+\[
+(u_j)_\ell = \begin{cases} \dfrac{1}{\sqrt{(j + 1)(j + 2)}} & \text{if } \ell \le j, \\[6pt] -\dfrac{j + 1}{\sqrt{(j + 1)(j + 2)}} & \text{if } \ell = j + 1, \\[6pt] 0 & \text{if } \ell > j + 1, \end{cases} \qquad (0 \le j \le k - 1,\; 0 \le \ell \le k).
+\]
+Let $E_k : \mathbb{R}^k \to \mathbb{R}^{k + 1}$ be the linear isometry $E_k(\xi) = \sum_{j = 0}^{k - 1} \xi_j u_j$ onto $H_k$, $P_k : \mathbb{R}^{k + 1} \to \mathbb{R}^k$ its adjoint $(P_k w)_j = \langle u_j, w \rangle$, and $\Pi_k(v) = v - \frac{1}{k + 1} (\sum_{i = 0}^k v_i) \mathbf{1}$ the orthogonal projection onto $H_k$. Setting $g_j = \Pi_k(e_j)$ ($0 \le j \le k - 1$, where $e_0, \dots, e_k$ is the standard basis of $\mathbb{R}^{k + 1}$) and $g_j^* = e_j - e_k$, one checks $\langle g_j^*, g_i \rangle = \delta_{i j}$, so $B_{k, c}(\xi) := c \sum_{j = 0}^{k - 1} \xi_j P_k(g_j)$ is a linear automorphism of $\mathbb{R}^k$ with inverse $B_{k, c}^{-1}(\eta) = c^{-1} (\langle g_j^*, E_k(\eta) \rangle)_{j = 0}^{k - 1}$. Moreover, since $\Pi_k(e_k) = -\sum_{j = 0}^{k - 1} g_j$, the image $E_k(B_{k, c}(\mathbb{Z}^k))$ is precisely $c \Pi_k(\mathbb{Z}^{k + 1}) = c A_k^*$.
+
+\begin{theorem}[Exact covolume and covering radius of $c A_k^*$]
+For every $k \ge 1$ and $c > 0$,
+\[
+\mathrm{covol}(B_{k, c}) = \frac{c^k}{\sqrt{k + 1}}, \qquad \mu(B_{k, c}) = c \sqrt{\frac{k(k + 2)}{12(k + 1)}}.
+\]
+
+\end{theorem}
+
+\begin{proof}
+By homogeneity it suffices to treat $c = 1$.
+
+\emph{Covolume.} For the basis $\{P_k(g_0), \dots, P_k(g_{k - 1})\}$, the Gram matrix has entries $G_{i j} = \langle g_i, g_j \rangle = \delta_{i j} - \frac{1}{k + 1}$, i.e., $G = I_k - \frac{1}{k + 1} J_k$, while its inverse Gram matrix (formed by $\{g_0^*, \dots, g_{k - 1}^*\}$) or direct Weinstein-Aronszajn block triangularization
+\[
+\begin{pmatrix} 1 & 0 \\ -u & I_k \end{pmatrix} \begin{pmatrix} 1 & -v^T \\ u & I_k \end{pmatrix} = \begin{pmatrix} 1 & -v^T \\ 0 & I_k + u v^T \end{pmatrix}
+\]
+yields $\det(I_k + \alpha J_k) = 1 + k \alpha$. At $\alpha = -\frac{1}{k + 1}$, $(\det B_{k, 1})^2 = \det G = 1 - \frac{k}{k + 1} = \frac{1}{k + 1}$, hence $|\det B_{k, 1}| = (k + 1)^{-1/2}$.
+
+\emph{Covering radius (upper bound via averaging).} Let $w \in H_k$ be arbitrary, and define the period-$1$ sawtooth function $\psi(t) := t - \lfloor t + 1/2 \rfloor \in [-1/2, 1/2)$, so that $\int_0^1 \psi(t)^2\,dt = \int_{-1/2}^{1/2} s^2\,ds = \frac{1}{12}$. Consider the continuous discrepancy function on $t \in \mathbb{R}$:
+\[
+F(t) := \sum_{i = 0}^k \psi(t + w_i)^2 - \frac{1}{k + 1} \left(\sum_{i = 0}^k \psi(t + w_i)\right)^2.
+\]
+For each $t$, setting $m_i(t) := \lfloor t + w_i + 1/2 \rfloor \in \mathbb{Z}$, one has $w - \Pi_k(m(t)) = \Pi_k(\psi(t + w))$, so $F(t) = \|w - \Pi_k(m(t))\|^2$. On the other hand, letting $S(t) := \sum_{i = 0}^k \psi(t + w_i)$ and using $\sum_{i = 0}^k w_i = 0$, we have $S(t) = (k + 1) t - \sum_{i = 0}^k m_i(t) \equiv (k + 1) t \pmod{1}$, and therefore $S(t) = \psi((k + 1) t)$ whenever $(k + 1) t \notin \mathbb{Z} + \frac{1}{2}$ (a co-finite subset of $[0, 1]$). Integrating over $[0, 1]$ using translation invariance of $\int_0^1 \psi(t + w_i)^2\,dt = \frac{1}{12}$ and scale invariance $\int_0^1 \psi((k + 1) t)^2\,dt = \frac{1}{12}$ gives the exact second-moment identity
+\[
+\int_0^1 F(t)\,dt = \frac{k + 1}{12} - \frac{1}{12(k + 1)} = \frac{k(k + 2)}{12(k + 1)}.
+\]
+Hence there exists $t_0 \in (0, 1]$ with $F(t_0) \le \frac{k(k + 2)}{12(k + 1)}$; writing $\Pi_k(m(t_0)) = E_k(B_{k, 1}(z))$ with $z \in \mathbb{Z}^k$ gives $\mathrm{dist}(w, A_k^*) \le \sqrt{\frac{k(k + 2)}{12(k + 1)}}$.
+
+\emph{Covering radius (lower bound via the Conway-Sloane deep hole).} Define $h \in H_k$ by $h_i := \frac{2 i - k}{2(k + 1)}$ for $0 \le i \le k$. Then $\sum_{i = 0}^k h_i = 0$ and, by $\sum_{i = 0}^k (2 i - k)^2 = \frac{k(k + 1)(k + 2)}{3}$, we have $\|h\|^2 = \frac{k(k + 2)}{12(k + 1)}$. For every $m \in \mathbb{Z}^{k + 1}$, divide $\sum_{i = 0}^k m_i = (k + 1) q + r$ with $q \in \mathbb{Z}$ and $0 \le r \le k$, and shift to $n_i := m_i - q \in \mathbb{Z}$, which satisfies $\Pi_k(n) = \Pi_k(m)$ and $\sum_{i = 0}^k n_i = r$. Direct algebraic expansion gives
+\[
+\|h - \Pi_k(m)\|^2 - \|h\|^2 = \frac{1}{k + 1} \left(r^2 + \sum_{i = 0}^k \Bigl[(k + 1)(n_i^2 - n_i) + 2\bigl(k - r + \tfrac{1}{2} - i\bigr) n_i\Bigr]\right).
+\]
+We claim that every summand in the sum satisfies
+\[
+(k + 1)(n_i^2 - n_i) + 2\bigl(k - r + \tfrac{1}{2} - i\bigr) n_i \ge \min\bigl(0,\, 2(k - r + \tfrac{1}{2} - i)\bigr).
+\]
+Indeed, for $n_i = 0$ the left-hand side is $0$; for $n_i = 1$ it is $2(k - r + \frac{1}{2} - i)$; for $n_i \ge 2$, since $r \le k$ and $i \le k$ imply $k - r + \frac{1}{2} - i \ge \frac{1}{2} - k$ and $(k + 1) n_i + 2(k - r + \frac{1}{2} - i) \ge 2(k + 1) + 1 - 2 k = 3 > 0$, subtracting $2(k - r + \frac{1}{2} - i)$ yields $(n_i - 1)[(k + 1) n_i + 2(k - r + \frac{1}{2} - i)] \ge 3(n_i - 1) > 0$; and for $n_i \le -1$, $(k + 1)(n_i - 1) + 2(k - r + \frac{1}{2} - i) \le -2(k + 1) + 2 k + 1 = -1 < 0$, so multiplying by $n_i < 0$ makes the left-hand side strictly positive. Now the quantity $2(k - r + \frac{1}{2} - i)$ is positive for $0 \le i \le k - r$ and negative for $k - r + 1 \le i \le k$, so summing the lower bound over $i = 0, \dots, k$ leaves exactly the last $r$ indices $j = i - (k - r + 1) \in \{0, \dots, r - 1\}$:
+\[
+\sum_{i = k - r + 1}^k 2\bigl(k - r + \tfrac{1}{2} - i\bigr) = -\sum_{j = 0}^{r - 1} (2 j + 1) = -r^2.
+\]
+Thus $\|h - \Pi_k(m)\|^2 \ge \|h\|^2 = \frac{k(k + 2)}{12(k + 1)}$ for all $m \in \mathbb{Z}^{k + 1}$, proving $\mu(B_{k, 1}) = \sqrt{\frac{k(k + 2)}{12(k + 1)}}$.
+\end{proof}
+
+\section{Sphere-Lattice-Torus Products: Proof of Theorem 1.1}
+
+\begin{proof}[Proof of Theorem 1.1]
+Let $n \ge 3$, $k = n - 2 \ge 1$, and $r_n = \sqrt{2 / (n(n - 1))} \in (0, 1)$ (since $n(n - 1) \ge 6 > 2$).
+
+\emph{(1)} The round $2$-sphere $\mathbb{S}^2(r_n)$ has $\mathrm{diam} = \pi r_n = d_{\min}(n)$, $\mathrm{sec} = r_n^{-2} \ge 0$, $\mathrm{Ric} = r_n^{-2} g = \frac{n(n - 1)}{2} g$, $\mathrm{scal} = \frac{2}{r_n^2} = n(n - 1)$, and $\mathrm{Vol}(\mathbb{S}^2(r_n)) = 4 \pi r_n^2 = \frac{8 \pi}{n(n - 1)}$. For any full-rank lattice $\Lambda = B(\mathbb{Z}^k)$ and any $d > d_{\min}(n)$, set $s = \sqrt{d^2 - d_{\min}(n)^2} / \mu(\Lambda) > 0$. The scaled lattice $s \Lambda$ has $\mu(s \Lambda) = \sqrt{d^2 - d_{\min}(n)^2}$, $\Theta(s \Lambda) = \Theta(\Lambda)$, and $\mathrm{covol}(s \Lambda) = \omega_k (d^2 - d_{\min}(n)^2)^{k/2} / \Theta(\Lambda)$. By Proposition 3.1, $M_{n, \Lambda}(d) = \mathbb{S}^2(r_n) \times \mathbb{T}_{s \Lambda}^k$ is a closed smooth Riemannian $n$-manifold with $\mathrm{diam} = \sqrt{d_{\min}(n)^2 + (d^2 - d_{\min}(n)^2)} = d$, $\mathrm{sec} \ge 0$, $0 \le \mathrm{Ric} \le \frac{n(n - 1)}{2} g$, $\mathrm{scal} = n(n - 1)$, and the stated volume. At $d = \pi$, $\sqrt{\pi^2 - \pi^2 r_n^2} = \pi \sqrt{1 - r_n^2}$, and substituting $\omega_{n - 2} = \frac{n}{2\pi} \omega_n$ converts $\frac{8\pi}{n(n - 1)} \omega_{n - 2} \pi^{n - 2}$ into $\frac{4}{\pi^2 (n - 1)} (\omega_n \pi^n)$. Replacing $(r_n, d)$ by $((1 - \eta) r_n, (1 - \eta) \pi)$ for $\eta \in (0, 1)$ gives the strict contraction claim.
+
+\emph{(2)} At $n = 3$, $r_3 = 1/\sqrt{3}$, $\Lambda = L \mathbb{Z}$ with $L = 2 \pi \sqrt{2/3}$, $\mu(\Lambda) = \pi \sqrt{2/3}$, and $\mathrm{Vol}(M_3) = 4 \pi \cdot \frac{1}{3} \cdot 2 \pi \sqrt{\frac{2}{3}} = \frac{8\sqrt{6}}{9} \pi^2$. Since $(8\sqrt{6})^2 = 384 > 324 = 18^2$, we have $\frac{8\sqrt{6}}{9} \pi^2 > 2 \pi^2 = \sigma_3$.
+
+\emph{(3)} Specializing (1) to $\Lambda = \mathbb{Z}^{n - 2}$ ($\Theta(\mathbb{Z}^k) = \omega_k (\sqrt{k} / 2)^k$) gives $V_n^{\mathrm{rect}}$. We prove $V_n^{\mathrm{rect}} > \sigma_n$ for \emph{every} $n \ge 3$ by two-step parity induction, using $\sigma_{n + 2} = \frac{2\pi}{n + 1} \sigma_n$. The base cases $n = 3$ ($V_3^{\mathrm{rect}} = \frac{8\sqrt{6}}{9} \pi^2 > 2 \pi^2$) and $n = 4$ ($V_4^{\mathrm{rect}} = \frac{2\pi}{3} \cdot 4 \pi^2 \cdot \frac{5}{12} = \frac{10}{9} \pi^3 > \frac{8}{3} \pi^2 = \sigma_4$ since $\pi > 3.14 > \frac{12}{5}$) hold directly. Moreover, every two-step ratio satisfies $V_{n + 2}^{\mathrm{rect}} > \frac{2\pi}{n + 1} V_n^{\mathrm{rect}}$ for all $n \ge 3$: for $n = 3$ ($\frac{12\sqrt{30}}{125} \pi^4 > \frac{4\sqrt{6}}{9} \pi^3$, as $\frac{27\sqrt{5}}{125} \pi > 1$) and $n = 4$ ($\frac{784}{3375} \pi^5 > \frac{4}{9} \pi^4$, as $\pi > \frac{375}{196}$) by direct arithmetic, and for all $n \ge 5$ ($k = n - 2 \ge 3$) by writing $a = 1 - \frac{2}{n(n - 1)} < b = 1 - \frac{2}{(n + 2)(n + 1)}$ and computing
+\[
+\frac{V_{n + 2}^{\mathrm{rect}}}{\frac{2\pi}{n + 1} V_n^{\mathrm{rect}}} = 2 \pi \cdot \frac{n - 1}{n + 2} \cdot b \cdot \left(\frac{b}{a}\right)^{k/2} \left(\frac{k}{k + 2}\right)^{(k + 2)/2} \ge 2 \pi e^{-1} \cdot \frac{n - 1}{n + 2} \cdot b,
+\]
+where we used $b / a > 1$ and $\left(\frac{k + 2}{k}\right)^{k/2} = \left(1 + \frac{2}{k}\right)^{k/2} \le e$ (from $1 + x \le e^x$); for $n \ge 5$, $\frac{n - 1}{n + 2} \ge \frac{4}{7}$, $b \ge \frac{20}{21}$, and $2 \pi e^{-1} > 2.3$, whose product exceeds $\frac{4}{7} \cdot \frac{20}{21} \cdot 2.3 = \frac{184}{147} > 1$. For the asymptotic rate, $\frac{1}{n} \log V_n^{\mathrm{rect}} = \frac{1}{2}(\log(4 \pi^2) - \log n) + o(1)$, while $\frac{1}{n} \log \sigma_n = \frac{1}{2}(\log(2 \pi e) - \log n) + o(1)$ by Lemma 2.1, so $\frac{1}{n} \log(V_n^{\mathrm{rect}} / \sigma_n) \to \frac{1}{2} \log\frac{2\pi}{e}$.
+
+\emph{(4)} Specializing (1) to $\Lambda = A_{n - 2}^*$ via Theorem 3.2 gives $V_n^{\mathrm{perm}}$, with $V_3^{\mathrm{perm}} = V_3^{\mathrm{rect}}$ (since $\sqrt{12 \cdot 2 / (3 \cdot 1)} = 2\sqrt{2}$) and exact amplification factor
+\[
+\frac{V_n^{\mathrm{perm}}}{V_n^{\mathrm{rect}}} = \frac{1}{\sqrt{n - 1}} \left(\sqrt{\frac{3(n - 1)}{n}}\right)^{n - 2}.
+\]
+For $n = k + 2 \ge 4$ ($k \ge 2$), squaring the reciprocal gives
+\[
+(k + 1) \left(\frac{k + 2}{3(k + 1)}\right)^k \le (k + 1) \left(\frac{4}{9}\right)^k < 1,
+\]
+since $\frac{k + 2}{3(k + 1)} \le \frac{4}{9}$ for $k \ge 2$ and $(k + 1)(4/9)^k < 1$ holds at $k = 2$ ($48/81 < 1$) and propagates by $\frac{k + 2}{k + 1} \cdot \frac{4}{9} \le \frac{16}{27} < 1$. Hence $V_n^{\mathrm{perm}} > V_n^{\mathrm{rect}} > \sigma_n$ for every $n \ge 4$, and $\left(V_n^{\mathrm{perm}} / V_n^{\mathrm{rect}}\right)^{1/n} \to \sqrt{3}$, yielding $\left(V_n^{\mathrm{perm}} / \sigma_n\right)^{1/n} \to \sqrt{6\pi / e}$.
+
+\emph{(5)} Since $V_n^{\mathrm{perm}} > \sigma_n$ for every $n \ge 3$ and $\lim_{\eta \to 0^+} (1 - \eta)^n V_n^{\mathrm{perm}} = V_n^{\mathrm{perm}}$, choosing $\eta \in (0, 1)$ sufficiently small in (1) yields $(1 - \eta)^n V_n^{\mathrm{perm}} > \sigma_n$ alongside $\mathrm{diam} = (1 - \eta)\pi < \pi$, $\mathrm{sec} \ge 0$, $\mathrm{Ric} \ge 0$, and $\mathrm{scal} = \frac{n(n - 1)}{(1 - \eta)^2} > n(n - 1)$. (Using $V_n^{\mathrm{rect}}$ already suffices as well.)
+\end{proof}
+
+\section{Simply Connected Round-Sphere Products and Bray's Conjecture}
+
+\subsection{Proof of Theorem 1.2 (sphere-product dichotomy and sharp rate \texorpdfstring{$2 / \sqrt{e}$}{2/sqrt(e)})}
+
+\begin{proof}[Proof of Theorem 1.2]
+By Proposition~3.1 and Section~2.2, a finite product $M = \prod_{i = 1}^k \mathbb{S}^{m_i}(r_i)$ with $m_i \ge 2$ and $r_i > 0$ is a closed simply connected smooth Riemannian $n$-manifold ($n = \sum_{i = 1}^k m_i$) with $\mathrm{diam}(M) = \pi \sqrt{\sum_{i = 1}^k r_i^2}$, $\mathrm{sec} \ge 0$, $\min_i \frac{m_i - 1}{r_i^2} g \le \mathrm{Ric} \le \max_i \frac{m_i - 1}{r_i^2} g$ (hence $\mathrm{Ric} > 0$), $\mathrm{scal} = \sum_{i = 1}^k \frac{m_i(m_i - 1)}{r_i^2}$, and $\mathrm{Vol}(M) = \prod_{i = 1}^k r_i^{m_i} \sigma_{m_i}$.
+
+\emph{(1) Low dimensions $n \in \{2, 3, 4\}$.} Since each $m_i \ge 2$, for $k = 1$ we have $m_1 = n$, $r_1^2 \le 1$, and $r_1^n \sigma_n \le \sigma_n$. For $k \ge 2$, $\sum_{i = 1}^k m_i \ge 2 k$ forces $n = 4$, $k = 2$, and $(m_1, m_2) = (2, 2)$. Writing $x = r_1^2 > 0$ and $y = r_2^2 > 0$, we have $x + y \le 1$ and $\frac{2}{x} + \frac{2}{y} \ge 12$, so $6 x y \le x + y \le 1$, giving $x y \le \frac{1}{6}$ and
+\[
+\mathrm{Vol}\left(\mathbb{S}^2(r_1) \times \mathbb{S}^2(r_2)\right) = (4 \pi)^2 x y = 16 \pi^2 x y \le \frac{8}{3} \pi^2 = \sigma_4.
+\]
+Equality holds if and only if $x y = \frac{1}{6}$ and $x + y = 1$, i.e., $6 x^2 - 6 x + 1 = 0$, whose unique roots are $x_\pm = \frac{3 \pm \sqrt{3}}{6}$. At $(r_1, r_2) = (\sqrt{x_+}, \sqrt{x_-})$, the Ricci eigenvalues are $\frac{1}{x_+} = 3 - \sqrt{3}$ and $\frac{1}{x_-} = 3 + \sqrt{3}$, $\mathrm{scal} = 12$, $\mathrm{diam} = \pi$, and $\mathrm{Vol} = \frac{8}{3} \pi^2 = \sigma_4$. (Observe how this sharply truncates the unconstrained-diameter unequal-radii metrics $g_t = (1 + t)^{-1} g_{\mathbb{S}^2} + (1 - t)^{-1} g_{\mathbb{S}^2}$ of \cite{Yua16}: rescaled to $\mathrm{scal} = 12$, the diameter constraint $\mathrm{diam} \le \pi$ restricts $|t| \le 1/\sqrt{3}$ and caps the volume at $\sigma_4$.)
+
+\emph{(2) Two-sphere dichotomy.} Let $2 \le p \le q$ and $n = p + q \ge 4$, and set $S := \sqrt{p q (n - 1)}$. Since $p(n - 1) > 0$ and $q^2(n - 1)^2 - p q(n - 1) = q(n - 1)(q(n - 1) - p) > 0$, both $x_+ = \frac{p(n - 1) + S}{n(n - 1)}$ and $y_+ = \frac{q(n - 1) - S}{n(n - 1)}$ lie in $(0, 1)$ and satisfy $x_+ + y_+ = 1$ together with the exact quadratic root identity
+\[
+n(n - 1) x_+ y_+ = p(p - 1) y_+ + q(q - 1) x_+,
+\]
+which gives $\frac{p(p - 1)}{x_+} + \frac{q(q - 1)}{y_+} = n(n - 1)$. Setting $t := \sqrt{\frac{q}{p(n - 1)}} > 0$ and $s := \sqrt{\frac{p}{q(n - 1)}} \in (0, 1)$, we have
+\[
+x_+ = \frac{p}{n}(1 + t), \qquad y_+ = \frac{q}{n}(1 - s), \qquad p t = q s = \sqrt{\frac{p q}{n - 1}}, \qquad t s = \frac{1}{n - 1}.
+\]
+By Lemma 2.1 applied to $p + 1$, $q + 1$, and $n + 1$,
+\[
+\log\frac{\sigma_p \sigma_q}{\sigma_n} = \frac{1}{2} \log 2 + \frac{1}{2} + \frac{p}{2} \log\frac{n + 1}{p + 1} + \frac{q}{2} \log\frac{n + 1}{q + 1} + \delta_{n + 1} - \delta_{p + 1} - \delta_{q + 1},
+\]
+so that $\log \mathcal{R}(p, q)$ splits cleanly into a finite-size shift plus the logarithmic fluctuation $\Phi(p, q)$:
+\[
+\begin{aligned} \log \mathcal{R}(p, q) &= \frac{1}{2}\log 2 + \frac{1}{2} + \frac{p}{2}\log\frac{p}{p + 1} + \frac{q}{2}\log\frac{q}{q + 1} + \frac{n}{2}\log\frac{n + 1}{n} \\ &\quad + \Phi(p, q) + \bigl(\delta_{n + 1} - \delta_{p + 1} - \delta_{q + 1}\bigr), \end{aligned}
+\]
+\[
+\Phi(p, q) := \frac{p}{2} \log(1 + t) + \frac{q}{2} \log(1 - s).
+\]
+Notice why $\mathcal{R}(p, q) > 1$: the first-order terms $\frac{1}{2}(p t - q s) = 0$ cancel identically, the second-order terms sum to $-\frac{1}{4}(p t^2 + q s^2) = -\frac{n}{4(n - 1)} \approx -\frac{1}{4}$, while the combined Gamma prefactor approaches $+\frac{1}{2} \log 2$, leaving the strictly positive net limit $\frac{1}{2}\log 2 - \frac{1}{4} \approx +0.09657 > 0$ (even bigger when $p \ll q$, where the positive cubic term $+\frac{1}{6} p t^3$ dominates). To make this rigorous for \textbf{every} $(p, q) \ne (2, 2)$ in a single stroke, we combine standard elementary Taylor bounds for $\log(1 + u)$ ($u > 0$) and $\log(1 - u)$ ($u \in (0, 1)$)---specifically $\log(1 + u) \ge u - \frac{u^2}{2} + \frac{u^3}{3(1 + u)}$ and $\log(1 - u) \ge -u - \frac{u^2}{2} - \frac{u^3}{3(1 - u)}$, plus $\frac{m}{2}\log\frac{m}{m + 1} \ge -\frac{1}{2} + \frac{1}{4(m + 1)}$ and $\frac{n}{2}\log\frac{n + 1}{n} \ge \frac{1}{2} - \frac{1}{4 n}$---with $0 < \delta_{m + 1} < \frac{1}{6(m + 1)}$. This gives $\log \mathcal{R}(p, q) > 0$ directly for every pair $(p, q)$ except the three small pairs $(2, 2)$ (where $\mathcal{R}(2, 2) = 1$), $(2, 3)$, and $(3, 3)$. For $(2, 3)$, $x_+ = \frac{4 + \sqrt{6}}{10}$, $y_+ = \frac{6 - \sqrt{6}}{10}$, and $\mathcal{R}(2, 3) = 8 x_+ y_+^{3/2} > 1$ (since $64 x_+^2 y_+^3 = \frac{3312 + 168\sqrt{6}}{3125} > 1$, and indeed the explicit rational point $(r_1^2, r_2^2) = (2/3, 1/3)$ already gives $\mathrm{scal} = 21 > 20$ and $\mathrm{Vol} = \frac{16}{9\sqrt{3}} \pi^3 > \pi^3 = \sigma_5$ since $256 > 243$). For $(3, 3)$, $x_+ = \frac{5 + \sqrt{5}}{10}$, $y_+ = \frac{5 - \sqrt{5}}{10}$, $x_+ y_+ = \frac{1}{5}$, and $\mathcal{R}(3, 3) = \frac{15}{4} \pi (x_+ y_+)^{3/2} = \frac{3 \pi}{4 \sqrt{5}} > 1$ (since $9 \pi^2 > 80$ as $\pi > 3.14$). For every $(p, q) \ne (2, 2)$, contracting $\mathbb{S}^p(\sqrt{x_+}) \times \mathbb{S}^q(\sqrt{y_+})$ by $1 - \eta$ with $\eta > 0$ small yields $\mathrm{diam} < \pi$, $\mathrm{sec} \ge 0$, $\mathrm{Ric} > 0$, $\mathrm{scal} > n(n - 1)$, and $\mathrm{Vol} > \sigma_n$.
+
+For the uniform ceiling $\mathcal{R}(p, q) < \frac{3}{2}$, the elementary upper bounds $\frac{m}{2}\log\frac{m}{m + 1} \le -\frac{m}{2(m + 1)}$ (and directly $\frac{m}{2}\log\frac{m}{m + 1} = \log\frac{2}{3}$ at $m = 2$, while $-\frac{m}{2(m + 1)} = -\frac{1}{2} + \frac{1}{2(m + 1)} \le -\frac{3}{8}$ for $m \ge 3$), $\frac{n}{2}\log\frac{n + 1}{n} \le \frac{1}{2}$, $\delta_{n + 1} - \delta_{p + 1} - \delta_{q + 1} \le \frac{1}{6(n + 1)}$, and $\Phi(p, q) \le -\frac{1}{4}\bigl(\frac{p t^2}{1 + t} + q s^2\bigr)$ (from $\log(1 + t) \le t - \frac{t^2}{2(1 + t)}$ and $\log(1 - s) \le -s - \frac{s^2}{2}$, since $p t = q s$) yield $\log \mathcal{R}(p, q) < \log\frac{3}{2}$ uniformly for all $2 \le p \le q$. For $p = 2$ and $q \to \infty$, the recurrence $\sigma_{q + 2} = \frac{2\pi}{q + 1} \sigma_q$ eliminates Gamma functions altogether:
+\[
+\mathcal{R}(2, q) = \frac{4 \pi x_+(2, q) y_+(2, q)^{q/2} \sigma_q}{\frac{2\pi}{q + 1} \sigma_q} = 2 (q + 1) x_+(2, q)\, y_+(2, q)^{q/2}.
+\]
+Since $(q + 1) x_+(2, q) \to 2 + \sqrt{2}$ and $y_+(2, q) = 1 - \frac{2 + \sqrt{2}}{q} + O(q^{-2})$ gives $\frac{q}{2} \log y_+(2, q) \to -\left(1 + \frac{1}{\sqrt{2}}\right)$, it follows that $\mathcal{R}(2, q) \to 2(2 + \sqrt{2}) e^{-(1 + 1/\sqrt{2})}$.
+
+\emph{(3) Multi-sphere towers and universal upper bound.} For $n \ge 5$, the anchor $\mathbb{S}^2(r_n)$ ($r_n^2 = \frac{2}{n(n - 1)}$) already supplies scalar curvature $\frac{2}{r_n^2} = n(n - 1)$ on its own, while the remaining spheres have positive radii $\sqrt{u_n} > 0$, strictly positive Ricci curvature, total squared radius $r_n^2 + (k - 1) u_n = 1$ (so $\mathrm{diam} = \pi$), and strictly positive additional scalar curvature (so $\mathrm{scal} > n(n - 1)$). For even $n = 2 k$, $V_{2 k}^{\mathrm{tow}} = (4 \pi r_{2 k}^2)(4 \pi u_{2 k})^{k - 1}$ has $u_{2 k} \sim \frac{2}{n}$ and $\frac{1}{n} \log V_n^{\mathrm{tow}} = \frac{1}{2}(\log(8 \pi) - \log n) + o(1)$, and the same holds for odd $n = 2 k + 1$ (where one factor is $\mathbb{S}^3(\sqrt{u_n})$ of volume $2 \pi^2 u_n^{3/2}$). Subtracting $\frac{1}{n} \log \sigma_n = \frac{1}{2}(\log(2 \pi e) - \log n) + o(1)$ gives $\frac{1}{n} \log(V_n^{\mathrm{tow}} / \sigma_n) \to \frac{1}{2}\log\frac{4}{e} = \log\frac{2}{\sqrt{e}}$.
+
+For the matching universal upper bound, we first prove by two-step induction that \textbf{every} integer $m \ge 2$ satisfies
+\[
+m^{m/2} \sigma_m \le (8 \pi)^{m/2},
+\]
+with equality at $m = 2$ ($2 \cdot 4 \pi = 8 \pi$), direct verification at $m = 3$ ($3^{3/2} \cdot 2 \pi^2 < (8 \pi)^{3/2}$ since $27 \pi < 128$), and inductive step
+\[
+(m + 2)^{(m + 2)/2} \sigma_{m + 2} = \frac{2 \pi (m + 2)}{m + 1} \left(1 + \frac{2}{m}\right)^{m/2} m^{m/2} \sigma_m \le \left(\frac{4}{3} \cdot 2 \pi e\right) (8 \pi)^{m/2} \le (8 \pi)^{(m + 2)/2}
+\]
+using $\frac{m + 2}{m + 1} \le \frac{4}{3}$, $(1 + 2/m)^{m/2} \le e$, and $\frac{e}{3} < 1$ (in fact $\frac{2 \pi \cdot 4 e}{3} < 8 \pi \iff e < 3$). Now let $\{(m_i, r_i)\}_{i = 1}^k$ be any nonempty list with $m_i \ge 2$, $r_i > 0$, $\sum_{i = 1}^k m_i = n$, and $\sum_{i = 1}^k r_i^2 \le \alpha^2$. Applying $t \le e^{t - 1}$ to $t_i = \frac{n r_i^2}{\alpha^2 m_i}$ yields
+\[
+\begin{aligned} \prod_{i = 1}^k \left(\frac{n r_i^2}{\alpha^2 m_i}\right)^{m_i/2} &\le \exp\left(\frac{1}{2} \sum_{i = 1}^k m_i \left(\frac{n r_i^2}{\alpha^2 m_i} - 1\right)\right) \\ &= \exp\left(\frac{n}{2} \left(\frac{1}{\alpha^2} \sum_{i = 1}^k r_i^2 - 1\right)\right) \le 1, \end{aligned}
+\]
+whence $\prod_{i = 1}^k r_i^{m_i} \sigma_{m_i} \le \left(\frac{\alpha^2}{n}\right)^{n/2} \prod_{i = 1}^k m_i^{m_i/2} \sigma_{m_i} \le \left(\sqrt{\frac{8 \pi \alpha^2}{n}}\right)^n$. At $\alpha = 1$, taking $n$-th roots after dividing by $\sigma_n$ gives $\limsup_{n \to \infty} \sup_M (\mathrm{Vol}(M) / \sigma_n)^{1/n} \le \sqrt{8 \pi / (2 \pi e)} = 2 / \sqrt{e}$.
+\end{proof}
+
+\subsection{Proof of Theorem 1.3 (balanced almost-Einstein pinching and Bray's threshold)}
+
+\begin{proof}[Proof of Theorem 1.3]
+For each $n \ge 5$, set $p = \lfloor n / 2 \rfloor \ge 2$ and $q = n - p = \lceil n / 2 \rceil \in \{p, p + 1\}$, so $2 \le p \le q$ and $(p, q) \ne (2, 2)$. Consider the optimal two-sphere product $\mathbb{S}^p(\sqrt{x_+}) \times \mathbb{S}^q(\sqrt{y_+})$ from Theorem 1.2(2), which has $\mathcal{R}(p, q) > 1$ and exact Ricci eigenvalues
+\[
+\lambda_1 = \frac{p - 1}{x_+(p, q)} = \frac{n(p - 1)(n - 1)}{p(n - 1) + \sqrt{p q (n - 1)}}, \qquad \lambda_2 = \frac{q - 1}{y_+(p, q)} = \frac{n(q - 1)(n - 1)}{q(n - 1) - \sqrt{p q (n - 1)}}.
+\]
+Set $m = \sqrt{n - 1} \ge 2$. When $n = 2 p$ is even, we have the exact simplifications $\frac{\lambda_1}{n - 1} = \frac{n - 2}{n - 1 + m} = 1 - \frac{1}{m} > 1 - \frac{1}{m} - \frac{1}{m^2}$ and $\frac{\lambda_2}{n - 1} = \frac{n - 2}{n - 1 - m} = 1 + \frac{1}{m} < 1 + \frac{2}{m}$ (since $n - 2 = m^2 - 1 = (m - 1)(m + 1)$ and $n - 1 \pm m = m(m \pm 1)$). When $n = 2 p + 1$ is odd ($p = \frac{n - 1}{2}$, $q = \frac{n + 1}{2}$), cancelling $p = \frac{n - 1}{2}$ gives $\frac{\lambda_1}{n - 1} = \frac{n(n - 3)}{(n - 1)^2 + (n - 1)\sqrt{n + 1}} = \frac{n(n - 3)}{(n - 1)(n - 1 + \sqrt{n + 1})} > 1 - \frac{1}{m} - \frac{1}{m^2}$ and $\frac{\lambda_2}{n - 1} = \frac{n}{n + 1 - \sqrt{n + 1}} < 1 + \frac{2}{m}$ for every odd $n \ge 5$. In both parities this gives the strict two-sided bounds
+\[
+\left(1 - \frac{1}{\sqrt{n - 1}} - \frac{1}{n - 1}\right)(n - 1) < \min(\lambda_1, \lambda_2) \le \max(\lambda_1, \lambda_2) < \left(1 + \frac{2}{\sqrt{n - 1}}\right)(n - 1).
+\]
+Now contract $\mathbb{S}^p(\sqrt{x_+}) \times \mathbb{S}^q(\sqrt{y_+})$ by $1 - \eta$ with $\eta \in (0, 1)$ sufficiently small: the volume $(1 - \eta)^n \mathcal{R}(p, q) \sigma_n$ remains strictly above $\sigma_n$, the lower Ricci bound $(1 - \eta)^{-2} \min(\lambda_1, \lambda_2)$ strictly increases, the upper Ricci bound $(1 - \eta)^{-2} \max(\lambda_1, \lambda_2)$ stays strictly below $(1 + \frac{2}{\sqrt{n - 1}})(n - 1)$, $\mathrm{diam} = (1 - \eta)\pi < \pi$, and $\mathrm{scal} = \frac{n(n - 1)}{(1 - \eta)^2} > n(n - 1)$. Since $\frac{1}{\sqrt{n - 1}} + \frac{1}{n - 1} \to 0$ and $\frac{2}{\sqrt{n - 1}} \to 0$, the eventual $(1 \pm \varepsilon)(n - 1)$ pinching follows for every $\varepsilon > 0$. Finally, in the formula for $\log \mathcal{R}(p, q)$ from Section 5.1 with $p = \lfloor n / 2 \rfloor$ and $q = n - p$, we have $t, s = n^{-1/2} + O(n^{-3/2})$, $\Phi(p, q) = -\frac{1}{4}(p t^2 + q s^2) + O(n^{-1/2}) \to -\frac{1}{4}$, $\frac{p}{2}\log\frac{p}{p + 1} + \frac{q}{2}\log\frac{q}{q + 1} + \frac{n}{2}\log\frac{n + 1}{n} \to -\frac{1}{2}$, and $\delta_{n + 1} - \delta_{p + 1} - \delta_{q + 1} \to 0$, so $\log \mathcal{R}(\lfloor n/2 \rfloor, n - \lfloor n/2 \rfloor) \to \frac{1}{2}\log 2 - \frac{1}{4}$, i.e., $\mathcal{R}(\lfloor n/2 \rfloor, n - \lfloor n/2 \rfloor) \to \sqrt{2}\, e^{-1/4}$.
+\end{proof}
+
+Table 2 displays $\mathcal{R}(p, q)$ and the normalized Ricci pinching interval $[\lambda_1 / (n - 1),\, \lambda_2 / (n - 1)]$ across representative unbalanced and balanced pairs $(p, q)$.
+
+\begin{table}[htbp]
+\centering
+\caption{Optimal two-sphere product parameters $(x_+(p, q), y_+(p, q))$, volume ratio $\mathcal{R}(p, q) = \mathrm{Vol}(\mathbb{S}^p(\sqrt{x_+}) \times \mathbb{S}^q(\sqrt{y_+})) / \sigma_{p+q}$, and normalized Ricci eigenvalues $[\lambda_1/(n - 1), \lambda_2/(n - 1)]$.}
+\label{tab:twosphere}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+$(p, q)$ & $n = p + q$ & $x_+(p, q)$ & $y_+(p, q)$ & $\mathcal{R}(p, q)$ & $\lambda_1/(n - 1)$ & $\lambda_2/(n - 1)$ \\
+\midrule
+$(2, 2)$ & $4$ & $0.788675$ & $0.211325$ & $1.00000000$ & $0.422650$ & $1.577350$ \\
+$(2, 3)$ & $5$ & $0.644949$ & $0.355051$ & $1.09156977$ & $0.387628$ & $1.408248$ \\
+$(2, 4)$ & $6$ & $0.544152$ & $0.455848$ & $1.13073415$ & $0.367544$ & $1.316228$ \\
+$(2, 10)$ & $12$ & $0.279033$ & $0.720967$ & $1.19578949$ & $0.325800$ & $1.134840$ \\
+$(2, 50)$ & $52$ & $0.065390$ & $0.934610$ & $1.22990648$ & $0.299860$ & $1.028006$ \\
+$(3, 3)$ & $6$ & $0.723607$ & $0.276393$ & $1.05372221$ & $0.552786$ & $1.447214$ \\
+$(4, 4)$ & $8$ & $0.688982$ & $0.311018$ & $1.07142857$ & $0.622036$ & $1.377964$ \\
+$(5, 5)$ & $10$ & $0.666667$ & $0.333333$ & $1.07986738$ & $0.666667$ & $1.333333$ \\
+$(10, 10)$ & $20$ & $0.614708$ & $0.385292$ & $1.09275442$ & $0.770584$ & $1.229416$ \\
+$(50, 50)$ & $100$ & $0.550252$ & $0.449748$ & $1.09994922$ & $0.899496$ & $1.100504$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\emph{Table 2.} Two-sphere optimal volume ratios $\mathcal{R}(p, q)$ and normalized Ricci pinching endpoints for $\mathbb{S}^p(\sqrt{x_+}) \times \mathbb{S}^q(\sqrt{y_+})$ ($\mathrm{diam} = \pi$, $\mathrm{scal} = n(n - 1)$). As $q \to \infty$, $\mathcal{R}(2, q) \to 2(2 + \sqrt{2}) e^{-(1 + 1/\sqrt{2})} \approx 1.23860727$; along $(p, p)$, $\mathcal{R}(p, p) \to \sqrt{2}\, e^{-1/4} \approx 1.10139063$ and $[\lambda_1, \lambda_2] / (n - 1) \to \{1\}$.
+
+\section{Arbitrary-Diameter Scaling and Sub-Spherical Thresholds: Proof of Theorem 1.4}
+
+\begin{proof}[Proof of Theorem 1.4]
+
+\emph{(1) Arbitrary-diameter scaling and single-$\mathbb{S}^2$ optimality.} The realization of $V_n^{\mathrm{perm}}(d) = C_n^{\mathrm{perm}}(d^2 - d_{\min}(n)^2)^{(n - 2)/2}$ for every $d > d_{\min}(n)$ follows by combining Theorem 1.1(1) with Theorem 3.2, and dividing by $d^{n - 2}$ yields $V_n^{\mathrm{perm}}(d) / d^{n - 2} = C_n^{\mathrm{perm}} (1 - d_{\min}(n)^2 / d^2)^{(n - 2)/2} \to C_n^{\mathrm{perm}} > 0$ as $d \to \infty$.
+
+Now let $M = \left(\prod_{i = 1}^\ell \mathbb{S}^{m_i}(r_i)\right) \times \mathbb{T}_\Lambda^k$ have $m_i \ge 1$, $r_i > 0$, $k \ge 1$, $\sum_{i = 1}^\ell m_i + k = n$, $\sum_{i = 1}^\ell \frac{m_i(m_i - 1)}{r_i^2} = n(n - 1) > 0$, and $\pi^2 \sum_{i = 1}^\ell r_i^2 + \mu(\Lambda)^2 \le d^2$. Because $m_i(m_i - 1) = 0$ for $m_i = 1$ and $n(n - 1) > 0$, at least one factor has $m_{i_0} \ge 2$, forcing $\sum_{i = 1}^\ell m_i \ge 2$ and therefore $k \le n - 2$ (with equality $k = n - 2$ if and only if $\ell = 1$ and $m_1 = 2$). Furthermore, every nonzero term with $m_i \ge 2$ obeys $m_i(m_i - 1) \ge 2$, so
+\[
+\left(\sum_{i = 1}^\ell r_i^2\right) \left(\sum_{i = 1}^\ell \frac{m_i(m_i - 1)}{r_i^2}\right) \ge \sum_{i = 1}^\ell m_i(m_i - 1) \ge m_{i_0}(m_{i_0} - 1) \ge 2,
+\]
+whence $\pi^2 \sum_{i = 1}^\ell r_i^2 \ge \frac{2 \pi^2}{n(n - 1)} = d_{\min}(n)^2$. Since $\mu(\Lambda) > 0$, we obtain $d^2 \ge \pi^2 \sum_{i = 1}^\ell r_i^2 + \mu(\Lambda)^2 > d_{\min}(n)^2$, hence $d > d_{\min}(n)$.
+
+For the single-$\mathbb{S}^2$ family $\mathbb{S}^2(r_1) \times \mathbb{T}_\Lambda^{n - 2}$ ($n \ge 3$) with $0 < r_1 \le r_n$ (from $\frac{2}{r_1^2} \ge n(n - 1)$), $\pi^2 r_1^2 + \mu(\Lambda)^2 \le d^2$, and $d \ge \frac{\pi}{\sqrt{n - 1}}$, write $u := \pi^2 r_1^2 \in (0, u_0]$ where $u_0 := d_{\min}(n)^2 = \frac{2 \pi^2}{n(n - 1)}$. Since $\mathrm{covol}(\Lambda) = \frac{\omega_{n - 2}}{\Theta(\Lambda)} \mu(\Lambda)^{n - 2} \le \frac{\omega_{n - 2}}{\Theta(\Lambda)} (d^2 - u)^{(n - 2)/2}$, we must show that
+\[
+f(u) := u (d^2 - u)^{(n - 2)/2} \le u_0 (d^2 - u_0)^{(n - 2)/2} \qquad \text{for all } u \in (0, u_0],
+\]
+with equality if and only if $u = u_0$. Indeed, the global maximizer of $u^2 (d^2 - u)^{n - 2}$ on $[0, d^2]$ is $u_* := \frac{2}{n} d^2$, and the hypothesis $d^2 \ge \frac{\pi^2}{n - 1}$ is \textbf{precisely} $u_0 = \frac{2 \pi^2}{n(n - 1)} \le \frac{2}{n} d^2 = u_*$. Indeed, for every $u \in (0, u_0)$, applying the strict weighted AM-GM inequality to the distinct positive reals $\frac{u}{u_0} < 1 < \frac{d^2 - u}{d^2 - u_0}$ with weights $\frac{2}{n}$ and $\frac{n - 2}{n}$ yields
+\[
+\left(\frac{u}{u_0}\right)^{2/n} \left(\frac{d^2 - u}{d^2 - u_0}\right)^{(n - 2)/n} < \frac{2}{n} \frac{u}{u_0} + \frac{n - 2}{n} \frac{d^2 - u}{d^2 - u_0} = 1 - \frac{(u_0 - u)\bigl(2 d^2 - n u_0\bigr)}{n u_0 (d^2 - u_0)} \le 1,
+\]
+since $u_0 - u > 0$ and $2 d^2 - n u_0 = 2\left(d^2 - \frac{\pi^2}{n - 1}\right) \ge 0$. Thus $f(u) < f(u_0)$ for every $u \in (0, u_0)$, and equality in $\mathrm{Vol}(\mathbb{S}^2(r_1) \times \mathbb{T}_\Lambda^{n - 2}) \le \frac{4}{\pi} \frac{\omega_{n - 2}}{\Theta(\Lambda)} f(u_0)$ forces $u = u_0$ (i.e., $r_1 = r_n$) and $\mu(\Lambda)^2 = d^2 - u_0$ (i.e., $\pi^2 r_1^2 + \mu(\Lambda)^2 = d^2$).
+
+\emph{(2) Sub-spherical diameter thresholds.}
+
+\begin{itemize}
+\item \emph{Dimension $n = 3$.} For any $d > \sqrt{43/48}\,\pi$, one has $d^2 > \frac{43}{48} \pi^2 > \frac{1}{3} \pi^2 = d_{\min}(3)^2$, so $M_{3, \mathbb{Z}}(d)$ in Theorem 1.1(1) has $\mathrm{diam} = d$, $\mathrm{sec} \ge 0$, $0 \le \mathrm{Ric} \le 3 g$, $\mathrm{scal} = 6$, and volume
+\[
+\mathrm{Vol}(M_{3, \mathbb{Z}}(d)) = \frac{4\pi}{3} \cdot 2 \sqrt{d^2 - \frac{\pi^2}{3}} > \frac{8\pi}{3} \sqrt{\left(\frac{43}{48} - \frac{1}{3}\right)\pi^2} = \frac{8\pi^2}{3} \sqrt{\frac{9}{16}} = 2 \pi^2 = \sigma_3.
+\]
+\end{itemize}
+(Note the exact threshold for this fixed-$r_3$ family is $d = \sqrt{43/48}\,\pi$: $\frac{1}{3} + \frac{9}{16} = \frac{43}{48}$.)
+\begin{itemize}
+\item \emph{High-dimensional $\mathrm{Ric} \ge 0$ regime.} Let $\alpha > \sqrt{e / (6\pi)}$. For all sufficiently large $n$, $d_{\min}(n) < \alpha \pi$, and at $d = \alpha \pi$ the permutohedral manifold $M_{n, A_{n - 2}^*}(\alpha \pi)$ has $\mathrm{diam} = \alpha \pi$, $\mathrm{sec} \ge 0$, $0 \le \mathrm{Ric} \le \frac{n(n - 1)}{2} g$, $\mathrm{scal} = n(n - 1)$, and volume
+\[
+V_n^{\mathrm{perm}}(\alpha \pi) = V_n^{\mathrm{perm}} \left(\frac{\alpha^2 - r_n^2}{1 - r_n^2}\right)^{(n - 2)/2},
+\]
+\end{itemize}
+whose $n$-th root $(V_n^{\mathrm{perm}}(\alpha \pi) / \sigma_n)^{1/n}$ converges to $\alpha \sqrt{6\pi / e} > 1$; hence $V_n^{\mathrm{perm}}(\alpha \pi) > \sigma_n$ for all sufficiently large $n$.
+\begin{itemize}
+\item \emph{High-dimensional $\mathrm{Ric} > 0$, $\pi_1 = 0$ sphere-product threshold.} Let $\alpha > \sqrt{e} / 2$. For all sufficiently large $n$, $r_n < \alpha$, and replacing the total squared radius $1$ by $\alpha^2$ in the $\mathbb{S}^2(r_n)$-anchored sphere tower of Theorem 1.2(3) (keeping the anchor $\mathbb{S}^2(r_n)$ so $\mathrm{scal} > n(n - 1)$ still holds without increasing curvature, and setting $u_n(\alpha) = \frac{\alpha^2 - r_n^2}{k - 1} > 0$) produces a closed simply connected Riemannian $n$-manifold of diameter $\alpha \pi$, $\mathrm{sec} \ge 0$, $\mathrm{Ric} > 0$, $\mathrm{scal} \ge n(n - 1)$, and volume $V_n^{\mathrm{tow}}(\alpha) = V_n^{\mathrm{tow}} \left(\frac{\alpha^2 - r_n^2}{1 - r_n^2}\right)^{(n - 2)/2}$, whose normalized $n$-th root converges to $\alpha \cdot \frac{2}{\sqrt{e}} > 1$, so $V_n^{\mathrm{tow}}(\alpha) > \sigma_n$ for all sufficiently large $n$. Conversely, for any $0 < \alpha < \sqrt{e} / 2$, Theorem 1.2(3) bounds every diameter-$(\le \alpha \pi)$ product of round spheres with $m_i \ge 2$ and $\sum m_i = n$ by $\mathrm{Vol}(M) \le (\sqrt{8 \pi \alpha^2 / n})^n$, whose ratio to $\sigma_n$ has $n$-th root converging to $\frac{2 \alpha}{\sqrt{e}} < 1$, forcing $\mathrm{Vol}(M) < \sigma_n$ for all sufficiently large $n$.
+\end{itemize}
+\end{proof}
+
+\subsection{Concluding remarks and open directions}
+
+\begin{enumerate}
+\item \emph{Closing the covering-density gap to $\pi$.} By Rogers's classical bound $\Theta(\Lambda_k) \le (c + o(1)) k \log_2 k$ for optimal $k$-dimensional covering lattices \cite{CS99}, specializing Theorem 1.1(1) to Rogers-optimal lattices increases the asymptotic base from $\sqrt{6\pi / e} \approx 2.63332$ all the way to $\pi \approx 3.14159$, matching the unconstrained Bishop-Gromov exponential base $(\omega_n \pi^n / \sigma_n)^{1/n} \to \pi$ and pushing the asymptotic sub-spherical threshold in Theorem 1.4(2) down to $d / \pi \to 1 / \pi \approx 0.31831$ (whereas $A_{n - 2}^*$ gives an explicit deterministic family in every dimension $n \ge 3$ with zero probabilistic lattice selection).
+\item \emph{Sharp rate of $1 - \varepsilon_n$ in Bray's conjecture.} Theorem 1.3 proves $1 - \varepsilon_n < (n - 1)^{-1/2} + (n - 1)^{-1}$ for every $n \ge 5$, so $1 - \varepsilon_n = O(n^{-1/2})$. Determining the exact asymptotic order and leading constant of $1 - \varepsilon_n$ as $n \to \infty$ (with and without the diameter cap $\mathrm{diam}(M) \le \pi$) is a natural quantitative refinement of \cite{JLW26}.
+\item \emph{Dimensions $n = 3, 4$ with strictly positive Ricci curvature.} Theorem 1.1 resolves $n = 3$ and $n = 4$ with $\mathrm{sec} \ge 0$ and $\mathrm{Ric} \ge 0$, and Theorem 1.2(2) resolves every $n \ge 5$ with $\mathrm{Ric} > 0$, $\mathrm{sec} \ge 0$, and $\pi_1 = 0$, while Theorem 1.2(1) shows that round-sphere products fail for $n \in \{3, 4\}$ (with exact equality at $n = 4$ on $\mathbb{S}^2(\sqrt{x_+}) \times \mathbb{S}^2(\sqrt{x_-})$). In dimension $n = 3$, smoothing or warping mechanisms (and the sharp value of $\varepsilon_3$ in Bray's football regime \cite{Bra01}) govern whether $\mathrm{Ric}_g > 0$ can be made strictly positive while maintaining $\mathrm{diam}(M) \le \pi$, $\mathrm{scal}_g \ge 6$, and $\mathrm{Vol}(M) > 2 \pi^2$.
+
+\end{enumerate}
+\section{Formal Verification in Lean 4}
+
+All definitions, smooth manifold and Riemannian bundle structures, Levi-Civita connections, curvature formulas, measure-theoretic volume identities, lattice invariants, analytic inequalities, and main theorems of this paper are formalized from first principles and mechanically verified in Lean 4 against Mathlib within the namespace \texttt{Mathoverflow314701}, with zero unproved assumptions and relying solely on the three standard foundational axioms \leandecl{propext}, \leandecl{Classical.choice}, and \leandecl{Quot.sound}.
+
+{\raggedright
+\begin{itemize}
+\item \textbf{Curvature, volume, Gamma-Stirling, and low-dimension bounds (Section 1 of the Lean file).} Built on Mathlib's \leandecl{Charted\allowbreak Space}, \leandecl{Is\allowbreak Manifold}, \leandecl{Riemannian\allowbreak Bundle}, \leandecl{Is\allowbreak Cont\allowbreak MDiff\allowbreak Riemannian\allowbreak Bundle}, \leandecl{Is\allowbreak Riemannian\allowbreak Manifold}, and \leandecl{Covariant\allowbreak Derivative}, the declarations \leandecl{Is\allowbreak Smooth\allowbreak Vector\allowbreak Field}, \leandecl{riemann\allowbreak Curvature}, \leandecl{Is\allowbreak Levi\allowbreak Civita\allowbreak Connection}, \leandecl{Is\allowbreak Smooth\allowbreak Orthonormal\allowbreak Frame\allowbreak At}, \leandecl{ricci\allowbreak Quadratic}, \leandecl{scalar\allowbreak Curvature\allowbreak At}, \leandecl{Has\allowbreak Curvature\allowbreak Regime}, \leandecl{Has\allowbreak Nonneg\allowbreak Ricci\allowbreak And\allowbreak Scalar\allowbreak At\allowbreak Least}, \leandecl{Is\allowbreak Riemannian\allowbreak Volume}, \leandecl{unit\allowbreak Sphere\allowbreak Volume}, and \leandecl{unit\allowbreak Ball\allowbreak Volume} formalize all geometric quantities; \leandecl{exists\_\allowbreak \allowbreak smooth\allowbreak Frame\_\allowbreak \allowbreak and\_\allowbreak \allowbreak extension}, \leandecl{log\_\allowbreak \allowbreak Gamma\_\allowbreak \allowbreak half\_\allowbreak \allowbreak bounds}, \leandecl{surface\_\allowbreak \allowbreak scalar\_\allowbreak \allowbreak eq\_\allowbreak \allowbreak two\_\allowbreak \allowbreak gauss}, and \leandecl{low\_\allowbreak \allowbreak dimension\_\allowbreak \allowbreak volume\_\allowbreak \allowbreak impossibility} verify local smooth orthonormal frame existence, Lemma 2.1, and Proposition 2.2.
+\item \textbf{Stereographic round spheres and isometric ambient Gauss engine (Section 2 of the Lean file).} The structure \leandecl{Round\allowbreak Sphere} together with \leandecl{stereo\allowbreak N}, \leandecl{stereo\allowbreak S}, \leandecl{round\allowbreak Sphere\_\allowbreak \allowbreak simply\allowbreak Connected}, \leandecl{sphere\allowbreak Emb}, \leandecl{sphere\allowbreak Prj}, \leandecl{round\allowbreak Sphere\allowbreak Metric}, \leandecl{round\allowbreak Sphere\_\allowbreak \allowbreak dist\_\allowbreak \allowbreak and\_\allowbreak \allowbreak diam}, \leandecl{round\allowbreak Sphere\allowbreak Cov}, \leandecl{Has\allowbreak Ambient\allowbreak Gauss}, \leandecl{has\allowbreak Curvature\allowbreak Regime\_\allowbreak \allowbreak of\_\allowbreak \allowbreak ambient\allowbreak Gauss}, \leandecl{round\allowbreak Sphere\_\allowbreak \allowbreak curvature}, \leandecl{round\allowbreak Sphere\allowbreak Volume}, \leandecl{round\allowbreak Sphere\_\allowbreak \allowbreak is\allowbreak Riemannian\allowbreak Volume\_\allowbreak \allowbreak and\_\allowbreak \allowbreak total}, and \leandecl{unit\allowbreak Sphere\_\allowbreak \allowbreak calibration} verify the full smooth, topological, metric, curvature, and volume theory of $\mathbb{S}^m(r)$ and the unit-sphere calibration of Section 2.2.
+\item \textbf{Full-rank lattice flat tori and the permutohedral lattice $A_k^*$ (Section 3 of the Lean file).} The definitions \leandecl{lattice\allowbreak Covolume}, \leandecl{lattice\allowbreak Covering\allowbreak Radius}, \leandecl{lattice\allowbreak Covering\allowbreak Density}, \leandecl{Lattice\allowbreak Torus}, \leandecl{torus\allowbreak Ball\allowbreak Chart}, \leandecl{lattice\allowbreak Torus\allowbreak Metric}, \leandecl{lattice\allowbreak Torus\allowbreak Cov}, \leandecl{lattice\allowbreak Torus\allowbreak Volume}, \leandecl{ortho\allowbreak Lattice}, and \leandecl{permutohedral\allowbreak Lattice}, together with \leandecl{lattice\allowbreak Torus\_\allowbreak \allowbreak diam\_\allowbreak \allowbreak and\_\allowbreak \allowbreak geodesic}, \leandecl{lattice\allowbreak Torus\_\allowbreak \allowbreak flat\_\allowbreak \allowbreak curvature}, \leandecl{lattice\allowbreak Torus\_\allowbreak \allowbreak volume\_\allowbreak \allowbreak and\_\allowbreak \allowbreak covering}, \leandecl{ortho\allowbreak Lattice\_\allowbreak \allowbreak invariants}, and \leandecl{permutohedral\allowbreak Lattice\_\allowbreak \allowbreak invariants}, establish Section 3.1 and Theorem 3.2 (including both the sawtooth second-moment upper bound and the Conway-Sloane deep-hole lower bound).
+\item \textbf{Smooth Riemannian product manifolds (Section 4 of the Lean file).} The type \leandecl{Riem\allowbreak Prod} with \leandecl{prod\allowbreak Chart}, \leandecl{riem\allowbreak Prod\allowbreak Metric}, \leandecl{Has\allowbreak Min\allowbreak Geodesics}, \leandecl{riem\allowbreak Prod\_\allowbreak \allowbreak metric\_\allowbreak \allowbreak and\_\allowbreak \allowbreak diam}, \leandecl{riem\allowbreak Prod\_\allowbreak \allowbreak ambient\allowbreak Gauss}, \leandecl{riem\allowbreak Prod\_\allowbreak \allowbreak volume}, and the unified realization predicate \leandecl{Realizes\allowbreak Closed\allowbreak Riem} establish Proposition 3.1 in full generality, preserving compactness, connectedness, simple connectedness, minimizing geodesics, diameter, ambient Gauss curvature bounds, and Riemannian volume.
+\item \textbf{Main resolution, sphere products, Bray pinching, and sub-spherical diameters (Sections 5--7 of the Lean file).} Using \leandecl{rect\allowbreak Sphere\allowbreak Torus\allowbreak Vol} and \leandecl{perm\allowbreak Sphere\allowbreak Torus\allowbreak Vol}, Theorem 1.1(1)--(5) is verified in \leandecl{sphere\allowbreak Lattice\_\allowbreak \allowbreak covering\_\allowbreak \allowbreak law}, \leandecl{mathoverflow\_\allowbreak \allowbreak 314701\_\allowbreak \allowbreak dim3\_\allowbreak \allowbreak explicit}, \leandecl{orthogonal\_\allowbreak \allowbreak sphere\allowbreak Torus\_\allowbreak \allowbreak sharp\_\allowbreak \allowbreak rate}, \leandecl{permutohedral\_\allowbreak \allowbreak manifold\_\allowbreak \allowbreak amplification}, \leandecl{mathoverflow\_\allowbreak \allowbreak 314701\_\allowbreak \allowbreak strict}, and \leandecl{mathoverflow\_\allowbreak \allowbreak 314701}. Using \leandecl{two\allowbreak Sphere\allowbreak Opt\allowbreak X}, \leandecl{two\allowbreak Sphere\allowbreak Opt\allowbreak Y}, \leandecl{two\allowbreak Sphere\allowbreak Opt\allowbreak Ratio}, and \leandecl{multi\allowbreak Sphere\allowbreak Tower\allowbreak Vol}, Theorem 1.2(1)--(3) is verified in \leandecl{round\allowbreak Sphere\_\allowbreak \allowbreak product\_\allowbreak \allowbreak low\_\allowbreak \allowbreak dim\_\allowbreak \allowbreak rigidity}, \leandecl{two\allowbreak Sphere\_\allowbreak \allowbreak product\_\allowbreak \allowbreak dichotomy}, and \leandecl{multi\allowbreak Sphere\_\allowbreak \allowbreak simply\allowbreak Connected\_\allowbreak \allowbreak sharp\_\allowbreak \allowbreak rate}, and Theorem 1.3 in \leandecl{bray\_\allowbreak \allowbreak threshold\_\allowbreak \allowbreak einstein\_\allowbreak \allowbreak pinching}. Finally, using \leandecl{min\allowbreak Sphere\allowbreak Lattice\allowbreak Diam}, Theorem 1.4(1)--(2) is verified in \leandecl{arbitrary\_\allowbreak \allowbreak diameter\_\allowbreak \allowbreak permutohedral\_\allowbreak \allowbreak and\_\allowbreak \allowbreak optimality} and \leandecl{subspherical\_\allowbreak \allowbreak diameter\_\allowbreak \allowbreak thresholds}.
+
+\end{itemize}
+}
+
+The complete formalization resides in the single module \texttt{Mathoverflow314701.lean} (7,004
+lines; 22 \texttt{Mathlib} imports, 7 public and 15 private; 123 public definitions, structures,
+and instances; 99 exported theorems and lemmas; and 186 private helper declarations), compiles with
+zero warnings under \texttt{-DwarningAsError=true} and the standard \texttt{Mathlib} linter set
+at the default 200,000-heartbeat budget, contains no \texttt{sorry}, \texttt{axiom},
+\texttt{native\_decide}, or \texttt{set\_option} directives, and passes independent verification
+of all 99 exported theorems and lemmas via the Lean~4 \texttt{comparator}. Table~\ref{tab:lean}
+lists the principal exported theorems with their exact line numbers.
+
+\begin{table}[htbp]
+\centering
+\caption{Principal exported theorems in \texttt{Mathoverflow314701.lean}.}
+\label{tab:lean}
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular}{@{}lrl@{}}
+\toprule
+Theorem & Line & Result \\
+\midrule
+\leandecl{low\_dimension\_volume\_impossibility} & \texttt{\#L480} & Impossibility for $n = 1, 2$ (Prop.~2.2) \\
+\leandecl{unitSphere\_calibration} & \texttt{\#L2328} & Unit round sphere $\mathbb{S}^n$ calibration (Sec.~2.2) \\
+\leandecl{latticeTorus\_volume\_and\_covering} & \texttt{\#L3120} & Flat torus $\mathbb{T}_\Lambda^k$ volume (Sec.~3.1) \\
+\leandecl{permutohedralLattice\_invariants} & \texttt{\#L3401} & Covolume and covering radius of $c A_k^*$ (Thm.~3.2) \\
+\leandecl{riemProd\_ambientGauss} & \texttt{\#L4554} & Product Gauss curvature law (Prop.~3.1) \\
+\leandecl{riemProd\_volume} & \texttt{\#L4759} & Product volume multiplicativity (Prop.~3.1) \\
+\leandecl{sphereLattice\_covering\_law} & \texttt{\#L4992} & Covering-density law (Thm.~1.1(1)) \\
+\leandecl{mathoverflow\_314701\_dim3\_explicit} & \texttt{\#L5112} & Explicit $n = 3$ ratio $4\sqrt{6}/9 > 1$ (Thm.~1.1(2)) \\
+\leandecl{orthogonal\_sphereTorus\_sharp\_rate} & \texttt{\#L5270} & Orthogonal rate $\sqrt{2\pi/e}$ (Thm.~1.1(3)) \\
+\leandecl{permutohedral\_manifold\_amplification} & \texttt{\#L5414} & Permutohedral rate $\sqrt{6\pi/e}$ (Thm.~1.1(4)) \\
+\leandecl{mathoverflow\_314701\_strict} & \texttt{\#L5507} & Strict $\mathrm{diam} < \pi$, $\mathrm{scal} > n(n-1)$ (Thm.~1.1(5)) \\
+\leandecl{mathoverflow\_314701} & \texttt{\#L5545} & Main $n \ge 3$ resolution (Thm.~1.1(5)) \\
+\leandecl{roundSphere\_product\_low\_dim\_rigidity} & \texttt{\#L5652} & Rigidity for $n = 3$ and $(2, 2)$ (Thm.~1.2(1)) \\
+\leandecl{twoSphere\_product\_dichotomy} & \texttt{\#L6145} & Two-sphere dichotomy, $(p, q) \ne (2, 2)$ (Thm.~1.2(2)) \\
+\leandecl{multiSphere\_simplyConnected\_sharp\_rate} & \texttt{\#L6354} & Multi-sphere rate $2/\sqrt{e}$ (Thm.~1.2(3)) \\
+\leandecl{bray\_threshold\_einstein\_pinching} & \texttt{\#L6648} & Bray-threshold pinching (Thm.~1.3) \\
+\leandecl{arbitrary\_diameter\_permutohedral\_and\_optimality} & \texttt{\#L6697} & General $d > 0$ and $\mathbb{S}^2$ optimality (Thm.~1.4(1)) \\
+\leandecl{subspherical\_diameter\_thresholds} & \texttt{\#L6902} & Sub-spherical thresholds (Thm.~1.4(2)) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{thebibliography}{99}
+
+\bibitem{Bra01}
+H.~L. Bray,
+\emph{Proof of the Riemannian Penrose inequality using the positive mass theorem},
+J. Differential Geom. \textbf{59} (2001), no.~2, 177--267.
+\url{https://doi.org/10.4310/jdg/1090349428}
+
+\bibitem{Bre12}
+S. Brendle,
+\emph{Rigidity phenomena involving scalar curvature},
+in \emph{Surveys in Differential Geometry}, vol.~17, International Press, Boston, MA, 2012,
+pp.~179--202.
+\url{https://doi.org/10.4310/SDG.2012.v17.n1.a4}
+
+\bibitem{CLS23}
+O. Chodosh, C. Li, and D. Stryker,
+\emph{Volume growth of 3-manifolds with scalar curvature lower bounds},
+Proc. Amer. Math. Soc. \textbf{151} (2023), no.~10, 4501--4511.
+\url{https://doi.org/10.1090/proc/16521}
+
+\bibitem{CS82}
+J.~H. Conway and N.~J.~A. Sloane,
+\emph{Voronoi regions of lattices, second moments of polytopes, and quantization},
+IEEE Trans. Inform. Theory \textbf{28} (1982), no.~2, 211--226.
+\url{https://doi.org/10.1109/TIT.1982.1056483}
+
+\bibitem{CS99}
+J.~H. Conway and N.~J.~A. Sloane,
+\emph{Sphere Packings, Lattices and Groups},
+3rd ed., Grundlehren der mathematischen Wissenschaften, vol.~290, Springer-Verlag, New York, 1999.
+\url{https://doi.org/10.1007/978-1-4757-6568-7}
+
+\bibitem{FY26}
+X.-Q. Fan and C. Yu,
+\emph{A note on the equality case of Bray's conjecture},
+preprint (2026), arXiv:2608.22182.
+\url{https://arxiv.org/abs/2608.22182}
+
+\bibitem{GK18}
+Gabe K,
+\emph{Can scalar curvature and diameter control volume? Round 2},
+MathOverflow question 314701, asked November 6, 2018.
+\url{https://mathoverflow.net/questions/314701}
+
+\bibitem{Gro23}
+M. Gromov,
+\emph{Four Lectures on Scalar Curvature},
+in \emph{Perspectives in Scalar Curvature}, vol.~1, World Scientific, Hackensack, NJ, 2023,
+pp.~1--514.
+\url{https://doi.org/10.1142/9789811273223_0001}
+
+\bibitem{JLW26}
+X. Jiang, M. Li, and Z. Wang,
+\emph{On the proof of Bray's conjecture},
+preprint (2026), arXiv:2608.20215.
+\url{https://arxiv.org/abs/2608.20215}
+
+\bibitem{Kwo26}
+K.-K. Kwong,
+\emph{An improved volume bound under Ricci and scalar curvature lower bounds},
+preprint (2026), arXiv:2608.19196.
+\url{https://arxiv.org/abs/2608.19196}
+
+\bibitem{Lee18}
+J.~M. Lee,
+\emph{Introduction to Riemannian Manifolds},
+2nd ed., Graduate Texts in Mathematics, vol.~176, Springer, Cham, 2018.
+\url{https://doi.org/10.1007/978-3-319-91755-9}
+
+\bibitem{MW23}
+O. Munteanu and J. Wang,
+\emph{Comparison theorems for 3D manifolds with scalar curvature bound},
+Int. Math. Res. Not. IMRN \textbf{2023} (2023), no.~3, 2215--2242.
+\url{https://doi.org/10.1093/imrn/rnab307}
+
+\bibitem{Mye41}
+S.~B. Myers,
+\emph{Riemannian manifolds with positive mean curvature},
+Duke Math. J. \textbf{8} (1941), no.~2, 401--404.
+\url{https://doi.org/10.1215/S0012-7094-41-00832-3}
+
+\bibitem{Pet16}
+P. Petersen,
+\emph{Riemannian Geometry},
+3rd ed., Graduate Texts in Mathematics, vol.~171, Springer, Cham, 2016.
+\url{https://doi.org/10.1007/978-3-319-26654-1}
+
+\bibitem{Yua16}
+W. Yuan,
+\emph{Volume comparison with respect to scalar curvature},
+preprint (2016), arXiv:1609.08849.
+\url{https://arxiv.org/abs/1609.08849}
+
+\bibitem{Zha23}
+Y. Zhang,
+\emph{Scalar curvature volume comparison theorems for almost rigid spheres},
+Proc. Amer. Math. Soc. \textbf{151} (2023), no.~8, 3577--3586.
+\url{https://doi.org/10.1090/proc/16124}
+
+\end{thebibliography}
+
+\end{document}
